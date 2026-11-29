@@ -1,0 +1,77 @@
+/* ═══════════════════════════════════════════
+   LÚA DESIGN - STYLES.CSS (MÍNIMO)
+   Los estilos principales están en index.html
+   Este archivo solo tiene ajustes globales
+   ═══════════════════════════════════════════ */
+
+/* Reset básico */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: #FFFFFF;
+  color: #0A0A0A;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Selección de texto dorada */
+::selection {
+  background: #B8935A;
+  color: #FFFFFF;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAFAF7;
+}
+::-webkit-scrollbar-thumb {
+  background: #B8935A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9A7A45;
+}
+
+/* Fallback para imágenes rotas */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+img[onerror] {
+  background: #FAFAF7;
+}
+
+/* Accesibilidad: reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visible para navegación por teclado */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid #B8935A;
+  outline-offset: 2px;
+}
+
+/* Imágenes que no cargan - mostrar alt text elegante */
+img:not([src]), img[src=""] {
+  visibility: hidden;
+}
