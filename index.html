@@ -8,7 +8,7 @@
 <meta property="og:title" content="Lúa Design | Atelier de Alta Costura">
 <meta property="og:image" content="/images/logo/lua-logo-dark.png">
 <link rel="icon" type="image/png" href="/images/logo/lua-logo-dark.png">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Special+Elite&family=Great+Vibes&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
@@ -18,7 +18,12 @@ tailwind.config = {
       'lua-smoke': '#6B6B6B', 'lua-gold': '#B8935A', 'lua-gold-light': '#E8D5B5',
       'lua-line': '#E8E5DF'
     },
-    fontFamily: { serif: ['Cormorant Garamond', 'serif'], sans: ['Inter', 'sans-serif'], mono: ['Special Elite', 'monospace'] }
+    fontFamily: { 
+      serif: ['Cormorant Garamond', 'serif'], 
+      sans: ['Inter', 'sans-serif'], 
+      mono: ['Special Elite', 'monospace'],
+      signature: ['Great Vibes', 'cursive']
+    }
   }}
 }
 </script>
@@ -36,7 +41,6 @@ body { background: #FFFFFF; color: #0A0A0A; }
 @keyframes breathe { 0%,100%{opacity:0.6} 50%{opacity:1} }
 .loader-logo { animation: breathe 2s ease-in-out infinite; }
 
-/* SIN FILTROS - logos ya vienen en el color correcto */
 .logo { background: transparent; }
 
 .nav-glass {
@@ -123,56 +127,86 @@ body { background: #FFFFFF; color: #0A0A0A; }
 }
 @keyframes blink { 0%,50%{opacity:1} 51%,100%{opacity:0} }
 
-/* FIRMA INICIALES M. G. Q. */
-.sig-letter {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  fill: none;
-  stroke: #B8935A;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.sig-dot { opacity: 0; fill: #B8935A; }
-.sig-underline {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  fill: none;
-  stroke: #B8935A;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  opacity: 0.7;
-}
+/* ═══════════════════════════════════════════
+   FIRMA GREAT VIBES - SIN PLUMA NI PALITO
+   ═══════════════════════════════════════════ */
 .ink-seal {
   opacity: 0;
   transform: scale(0.5) rotate(-15deg);
   transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.sig-name, .sig-role, .sig-place {
+
+.signature-write {
+  font-family: 'Great Vibes', cursive;
+  font-size: 4.5rem;
+  color: #0A0A0A;
+  display: inline-block;
+  line-height: 1.2;
+  padding: 0 0.2em;
+  /* Sin palito cursor */
+  caret-color: transparent;
+  border-right: none !important;
+  outline: none !important;
+  /* Máscara de escritura */
+  -webkit-mask-image: linear-gradient(to right, black 50%, transparent 51%);
+  -webkit-mask-size: 201% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-image: linear-gradient(to right, black 50%, transparent 51%);
+  mask-size: 201% 100%;
+  mask-position: 100% 0;
+}
+
+/* Pluma oculta */
+.pen-nib {
+  display: none !important;
+}
+
+#signatureBlock.sign-active .ink-seal {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition-delay: 0s;
+}
+
+#signatureBlock.sign-active .signature-write {
+  animation: writeSignature 2.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0.4s;
+}
+
+#signatureBlock.sign-active .pen-nib {
+  display: none !important;
+}
+
+#signatureBlock.sign-active .sig-role {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 3.4s;
+}
+
+#signatureBlock.sign-active .sig-place {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 3.7s;
+}
+
+@keyframes writeSignature {
+  to { 
+    -webkit-mask-position: 0% 0; 
+    mask-position: 0% 0; 
+  }
+}
+
+.sig-role, .sig-place {
   opacity: 0;
   transform: translateY(10px);
   transition: all 0.8s ease;
 }
 
-#signatureBlock.sign-active .sig-m { animation: drawLetter 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
-#signatureBlock.sign-active .sig-dot1 { animation: dotAppear 0.3s ease forwards; animation-delay: 1.2s; }
-#signatureBlock.sign-active .sig-g { animation: drawLetter 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards; animation-delay: 1.5s; }
-#signatureBlock.sign-active .sig-dot2 { animation: dotAppear 0.3s ease forwards; animation-delay: 2.7s; }
-#signatureBlock.sign-active .sig-q { animation: drawLetter 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards; animation-delay: 3.0s; }
-#signatureBlock.sign-active .sig-dot3 { animation: dotAppear 0.3s ease forwards; animation-delay: 4.2s; }
-#signatureBlock.sign-active .sig-underline { animation: drawLetter 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; animation-delay: 4.5s; }
-#signatureBlock.sign-active .ink-seal { opacity: 1; transform: scale(1) rotate(0deg); transition-delay: 5.0s; }
-#signatureBlock.sign-active .sig-name { opacity: 1; transform: translateY(0); transition-delay: 5.3s; }
-#signatureBlock.sign-active .sig-role { opacity: 1; transform: translateY(0); transition-delay: 5.6s; }
-#signatureBlock.sign-active .sig-place { opacity: 1; transform: translateY(0); transition-delay: 5.9s; }
-
-@keyframes drawLetter { to { stroke-dashoffset: 0; } }
-@keyframes dotAppear { to { opacity: 1; } }
-
 @media (prefers-reduced-motion: reduce) {
-  .sig-letter, .sig-underline { stroke-dashoffset: 0; }
-  .sig-dot { opacity: 1; }
-  .sig-name, .sig-role, .sig-place, .ink-seal { opacity: 1; transform: none; }
+  .signature-write {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+  .ink-seal, .sig-role, .sig-place { opacity: 1; transform: none; }
 }
 
 #cartItems::-webkit-scrollbar { width: 3px; }
@@ -262,46 +296,20 @@ body { background: #FFFFFF; color: #0A0A0A; }
       <p data-text="Lúa es mi historia convertida en arte, tejida puntada a puntada."></p>
     </div>
 
-    <!-- ============ FIRMA INICIALES M. G. Q. ============ -->
+    <!-- ============ FIRMA GREAT VIBES ============ -->
     <div id="signatureBlock" class="mt-24 flex flex-col items-center">
       <div class="hairline mb-14"></div>
 
-      <div class="ink-seal mb-6 flex items-center justify-center">
-        <img src="/images/logo/lua-logo-dark.png" alt="Sello Lúa" class="w-20 h-20 logo">
+      <div class="ink-seal mb-8 flex items-center justify-center">
+        <img src="/images/logo/lua-logo-dark.png" alt="Sello Lúa" class="w-24 h-24 logo">
       </div>
 
-      <div class="w-full flex justify-center">
-        <svg viewBox="0 0 380 180" class="w-72 md:w-[420px]" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <filter id="inkTexture">
-              <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise"/>
-              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2"/>
-            </filter>
-          </defs>
-
-          <path class="sig-letter sig-m" pathLength="1"
-            d="M 30 130 C 35 90, 45 60, 55 50 C 60 45, 65 50, 70 60 C 75 75, 80 90, 85 100 C 90 90, 95 75, 100 60 C 105 50, 110 45, 115 50 C 125 60, 135 90, 140 130"
-            filter="url(#inkTexture)"/>
-          <circle class="sig-dot sig-dot1" cx="150" cy="130" r="4"/>
-
-          <path class="sig-letter sig-g" pathLength="1"
-            d="M 200 60 C 180 50, 165 55, 160 70 C 155 85, 160 100, 175 110 C 190 120, 210 120, 220 110 C 225 105, 225 95, 220 90 C 215 85, 205 85, 200 90 C 195 95, 195 105, 200 110 C 205 115, 215 115, 220 110"
-            filter="url(#inkTexture)"/>
-          <circle class="sig-dot sig-dot2" cx="235" cy="130" r="4"/>
-
-          <path class="sig-letter sig-q" pathLength="1"
-            d="M 290 70 C 270 60, 255 65, 250 80 C 245 95, 250 110, 265 120 C 280 130, 300 130, 310 120 C 320 110, 320 90, 310 80 C 300 70, 285 70, 275 80 C 265 90, 265 105, 275 115 C 285 125, 300 125, 310 115 C 315 110, 320 100, 325 95 C 330 90, 335 95, 330 105 C 325 115, 315 125, 305 130"
-            filter="url(#inkTexture)"/>
-          <circle class="sig-dot sig-dot3" cx="345" cy="130" r="4"/>
-
-          <path class="sig-underline" pathLength="1"
-            d="M 30 150 C 100 155, 200 155, 300 150 C 330 148, 350 145, 360 140"/>
-        </svg>
+      <div class="relative w-full flex justify-center">
+        <span class="signature-write">Martha García</span>
       </div>
 
-      <p class="sig-name mt-6 font-serif text-3xl md:text-4xl text-lua-ink tracking-wide">Martha García</p>
-      <p class="sig-role text-[10px] tracking-[0.5em] uppercase text-lua-gold mt-3">Fundadora · Lúa Atelier</p>
-      <p class="sig-place text-[10px] tracking-[0.3em] uppercase text-lua-smoke mt-1">Cali, Colombia</p>
+      <p class="sig-role text-[10px] tracking-[0.5em] uppercase text-lua-gold mt-6">Fundadora · Lúa Atelier</p>
+      <p class="sig-place text-[10px] tracking-[0.3em] uppercase text-lua-smoke mt-2">Cali, Colombia</p>
     </div>
   </div>
 </section>
