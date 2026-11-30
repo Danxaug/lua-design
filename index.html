@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lúa Design | Atelier de Bolsos Tejidos a Mano</title>
-<meta name="description" content="Atelier Lúa. Bolsos de alta costura tejidos a mano en Cali, Colombia. Piezas únicas con identidad propia.">
+<meta name="description" content="Atelier Lúa. Bolsos de alta costura tejidos a mano en Cali, Colombia.">
 <meta property="og:title" content="Lúa Design | Atelier de Alta Costura">
-<meta property="og:image" content="/images/logo/lua-logo-full.png">
-<link rel="icon" type="image/png" href="/images/logo/lua-favicon.png">
+<meta property="og:image" content="/images/logo/lua-logo-dark.png">
+<link rel="icon" type="image/png" href="/images/logo/lua-logo-dark.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -22,11 +22,11 @@ tailwind.config = {
   }}
 }
 </script>
+<link rel="stylesheet" href="/css/styles.css">
 <style>
 html { scroll-behavior: smooth; }
 body { background: #FFFFFF; color: #0A0A0A; }
 
-/* ============ LOADER ============ */
 #loader {
   position: fixed; inset: 0; z-index: 300; background: #FFFFFF;
   display: flex; align-items: center; justify-content: center;
@@ -36,27 +36,28 @@ body { background: #FFFFFF; color: #0A0A0A; }
 @keyframes breathe { 0%,100%{opacity:0.6} 50%{opacity:1} }
 .loader-logo { animation: breathe 2s ease-in-out infinite; }
 
-/* ============ LOGOS ============ */
-.logo-invert { filter: invert(1) brightness(1.2); }
+/* SIN FILTROS - logos ya vienen en el color correcto */
+.logo { background: transparent; }
 
-/* ============ NAV ============ */
 .nav-glass {
   background: rgba(255,255,255,0.92); backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(10,10,10,0.06);
 }
 
-/* ============ CARRUSEL 3D ============ */
-.c3d { position: relative; width: 100%; overflow: hidden; cursor: grab; user-select: none; }
+.c3d { 
+  position: relative; width: 100%; overflow: hidden; cursor: grab; user-select: none;
+  outline: none !important; -webkit-tap-highlight-color: transparent;
+}
 .c3d:active { cursor: grabbing; }
-.c3d .ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
-.cc { position: absolute; overflow: hidden; backface-visibility: hidden; box-shadow: 0 40px 80px rgba(10,10,10,0.15); }
+.c3d:focus, .c3d:focus-visible { outline: none !important; }
+.c3d *, .c3d *:focus, .c3d *:focus-visible { outline: none !important; -webkit-tap-highlight-color: transparent; }
+.c3d .ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; outline: none !important; }
+.c3d .cc { position: absolute; overflow: hidden; backface-visibility: hidden; box-shadow: 0 40px 80px rgba(10,10,10,0.15); outline: none !important; }
 .cc img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 
-/* ============ REVEAL ============ */
 .reveal { opacity: 0; transform: translateY(30px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
-/* ============ LIGHTBOX ============ */
 #lightbox {
   position: fixed; inset: 0; z-index: 200; background: rgba(255,255,255,0.97);
   display: flex; align-items: center; justify-content: center;
@@ -65,7 +66,6 @@ body { background: #FFFFFF; color: #0A0A0A; }
 #lightbox.open { opacity: 1; visibility: visible; }
 #lightbox img { max-width: 92vw; max-height: 92vh; object-fit: contain; }
 
-/* ============ CARRITO ============ */
 #cartPanel {
   position: fixed; top: 0; right: -440px; width: 420px; max-width: 100vw; height: 100vh;
   z-index: 160; background: #FFFFFF; border-left: 1px solid #E8E5DF;
@@ -79,7 +79,6 @@ body { background: #FFFFFF; color: #0A0A0A; }
 }
 .cart-overlay.open { opacity: 1; visibility: visible; }
 
-/* ============ MODAL PAGO ============ */
 #payModal {
   position: fixed; inset: 0; z-index: 220; background: rgba(10,10,10,0.5);
   display: flex; align-items: center; justify-content: center;
@@ -87,23 +86,19 @@ body { background: #FFFFFF; color: #0A0A0A; }
 }
 #payModal.open { opacity: 1; visibility: visible; }
 
-/* ============ BOTONES ============ */
 .btn-gold {
   background: #0A0A0A; color: #FFFFFF; transition: all 0.4s ease;
   border: 1px solid #0A0A0A;
 }
 .btn-gold:hover { background: #B8935A; border-color: #B8935A; }
 
-/* ============ PRODUCT CARD ============ */
 .product-card { transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
 .product-card:hover { transform: translateY(-4px); }
 .product-card img { transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
 .product-card:hover img { transform: scale(1.04); }
 
-/* ============ HAIRLINE ============ */
 .hairline { width: 40px; height: 1px; background: #B8935A; }
 
-/* ============ TYPEWRITER ============ */
 .typewriter-text {
   font-family: 'Special Elite', monospace;
   color: #0A0A0A;
@@ -128,30 +123,55 @@ body { background: #FFFFFF; color: #0A0A0A; }
 }
 @keyframes blink { 0%,50%{opacity:1} 51%,100%{opacity:0} }
 
-/* ============ FIRMA ============ */
-.sig-main, .sig-detail, .sig-underline { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.sig-shimmer { stroke-dasharray: 0.15 0.85; stroke-dashoffset: 1; opacity: 0; }
-.sig-nib { opacity: 0; }
-.ink-seal { opacity: 0; transform: scale(0.5) rotate(-15deg); transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.sig-name, .sig-role, .sig-place { opacity: 0; transform: translateY(10px); transition: all 0.8s ease; }
+/* FIRMA INICIALES M. G. Q. */
+.sig-letter {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill: none;
+  stroke: #B8935A;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sig-dot { opacity: 0; fill: #B8935A; }
+.sig-underline {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill: none;
+  stroke: #B8935A;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+.ink-seal {
+  opacity: 0;
+  transform: scale(0.5) rotate(-15deg);
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sig-name, .sig-role, .sig-place {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.8s ease;
+}
 
-#signatureBlock.sign-active .sig-main { animation: drawSig 3.2s linear forwards; }
-#signatureBlock.sign-active .sig-nib { opacity: 1; animation: nibFade 3.2s linear forwards; }
-#signatureBlock.sign-active .sig-detail { animation: drawSig 0.4s linear forwards; animation-delay: 3.2s; }
-#signatureBlock.sign-active .sig-underline { animation: drawSig 1.1s cubic-bezier(0.4, 0, 0.2, 1) forwards; animation-delay: 3.7s; }
-#signatureBlock.sign-active .sig-shimmer { animation: shimmerTrace 1.6s ease-in-out forwards; animation-delay: 4.9s; }
-#signatureBlock.sign-active .ink-seal { opacity: 1; transform: scale(1) rotate(0deg); transition-delay: 0.2s; }
-#signatureBlock.sign-active .sig-name { opacity: 1; transform: translateY(0); transition-delay: 5.4s; }
-#signatureBlock.sign-active .sig-role { opacity: 1; transform: translateY(0); transition-delay: 5.7s; }
+#signatureBlock.sign-active .sig-m { animation: drawLetter 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+#signatureBlock.sign-active .sig-dot1 { animation: dotAppear 0.3s ease forwards; animation-delay: 1.2s; }
+#signatureBlock.sign-active .sig-g { animation: drawLetter 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards; animation-delay: 1.5s; }
+#signatureBlock.sign-active .sig-dot2 { animation: dotAppear 0.3s ease forwards; animation-delay: 2.7s; }
+#signatureBlock.sign-active .sig-q { animation: drawLetter 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards; animation-delay: 3.0s; }
+#signatureBlock.sign-active .sig-dot3 { animation: dotAppear 0.3s ease forwards; animation-delay: 4.2s; }
+#signatureBlock.sign-active .sig-underline { animation: drawLetter 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; animation-delay: 4.5s; }
+#signatureBlock.sign-active .ink-seal { opacity: 1; transform: scale(1) rotate(0deg); transition-delay: 5.0s; }
+#signatureBlock.sign-active .sig-name { opacity: 1; transform: translateY(0); transition-delay: 5.3s; }
+#signatureBlock.sign-active .sig-role { opacity: 1; transform: translateY(0); transition-delay: 5.6s; }
 #signatureBlock.sign-active .sig-place { opacity: 1; transform: translateY(0); transition-delay: 5.9s; }
 
-@keyframes drawSig { to { stroke-dashoffset: 0; } }
-@keyframes nibFade { 0%{opacity:0} 5%{opacity:1} 95%{opacity:1} 100%{opacity:0} }
-@keyframes shimmerTrace { 0%{stroke-dashoffset:1;opacity:0} 10%{opacity:1} 100%{stroke-dashoffset:0;opacity:0} }
+@keyframes drawLetter { to { stroke-dashoffset: 0; } }
+@keyframes dotAppear { to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .sig-main, .sig-detail, .sig-underline { stroke-dashoffset: 0; }
-  .sig-shimmer, .sig-nib { display: none; }
+  .sig-letter, .sig-underline { stroke-dashoffset: 0; }
+  .sig-dot { opacity: 1; }
   .sig-name, .sig-role, .sig-place, .ink-seal { opacity: 1; transform: none; }
 }
 
@@ -163,10 +183,8 @@ body { background: #FFFFFF; color: #0A0A0A; }
 
 <!-- ============ LOADER ============ -->
 <div id="loader">
-  <div class="loader-logo text-center flex flex-col items-center justify-center">
-    <img src="/images/logo/lua-favicon.png" alt="Lúa" class="w-72 md:w-[28rem] mx-auto mb-10 logo-invert" onerror="this.src='/images/logo/lua-favicon.jpg'">
-    <p class="font-serif text-7xl md:text-8xl tracking-[0.6em] text-lua-ink">LÚA</p>
-    <p class="text-base md:text-lg tracking-[0.5em] text-lua-smoke mt-5 uppercase">Atelier · Cali</p>
+  <div class="loader-logo flex flex-col items-center justify-center text-center">
+    <img src="/images/logo/lua-logo-dark.png" alt="Lúa" class="w-64 md:w-80 mx-auto logo">
   </div>
 </div>
 
@@ -174,13 +192,13 @@ body { background: #FFFFFF; color: #0A0A0A; }
 <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
   <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
     <a href="#" class="flex items-center gap-4">
-      <img src="/images/logo/lua-favicon.png" alt="Lúa" class="h-20 logo-invert" onerror="this.src='/images/logo/lua-favicon.jpg'">
+      <img src="/images/logo/lua-logo-dark.png" alt="Lúa" class="h-16 logo">
       <span class="font-serif text-4xl tracking-widest text-lua-ink">Lúa</span>
     </a>
     <div class="hidden md:flex items-center gap-10 text-xs tracking-[0.2em] uppercase text-lua-ink">
       <a href="#coleccion" class="hover:text-lua-gold transition-colors">Colección</a>
-      <a href="#historia" class="hover:text-lua-gold transition-colors">Atelier</a>
       <a href="#mujeres" class="hover:text-lua-gold transition-colors">Mujeres Lúa</a>
+      <a href="#historia" class="hover:text-lua-gold transition-colors">Atelier</a>
       <a href="#contacto" class="hover:text-lua-gold transition-colors">Contacto</a>
     </div>
     <div class="flex items-center gap-5">
@@ -207,54 +225,6 @@ body { background: #FFFFFF; color: #0A0A0A; }
   <div id="panoramaCarousel" class="c3d h-[420px] md:h-[520px] lg:h-[600px]"></div>
 </section>
 
-<!-- ============ HISTORIA ============ -->
-<section id="historia" class="py-24 md:py-32 bg-white">
-  <div class="max-w-4xl mx-auto px-6 text-center">
-    <div class="hairline mx-auto mb-8"></div>
-    <p class="text-[10px] tracking-[0.5em] uppercase text-lua-gold mb-8">La Maison</p>
-    <h2 class="font-serif text-4xl md:text-6xl font-light text-lua-ink leading-tight mb-16">
-      Un sueño tejido<br><span class="italic">con arte y pasión</span>
-    </h2>
-
-    <div class="typewriter-text text-left">
-      <p data-text="Un sueño tejido con arte y pasión. Lúa nació en Cali, Colombia, hace tres años, como un hobby que se transformó en un proyecto lleno de amor y creatividad."></p>
-      <p data-text="Desde pequeña, el arte ha sido parte de mi vida. La pintura y el vitral despertaron en mí la pasión por crear y transformar materiales en piezas únicas. Hoy encuentro en el tejido a mano una nueva forma de expresar esa sensibilidad artística."></p>
-      <p data-text="Soy madre, mujer creativa y apasionada por los detalles. Cada bolso de Lúa nace de la dedicación, la inspiración y el cariño por lo artesanal."></p>
-      <p data-text="Su nombre, que significa Luna en gallego, es un homenaje a mis abuelos maternos y a mis raíces familiares. Una conexión con Galicia que hoy se une a mi identidad colombiana."></p>
-      <p data-text="Lúa es mi historia convertida en arte, tejida puntada a puntada."></p>
-    </div>
-
-    <!-- ============ FIRMA ============ -->
-    <div id="signatureBlock" class="mt-24 flex flex-col items-center">
-      <div class="hairline mb-14"></div>
-
-      <div class="ink-seal mb-6 flex items-center justify-center">
-        <img src="/images/logo/lua-favicon.png" alt="Sello Lúa" class="w-48 h-48 md:w-56 md:h-56 logo-invert" onerror="this.src='/images/logo/lua-favicon.jpg'">
-      </div>
-
-      <svg viewBox="0 0 700 220" class="w-72 md:w-[420px] signature-svg" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <filter id="inkTexture"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5"/></filter>
-          <linearGradient id="goldShine" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E8D5B5" stop-opacity="0"/><stop offset="50%" stop-color="#F4E8D0" stop-opacity="0.9"/><stop offset="100%" stop-color="#E8D5B5" stop-opacity="0"/></linearGradient>
-        </defs>
-        <path class="sig-main" pathLength="1" d="M 40 160 C 45 100, 50 60, 58 55 C 66 50, 70 70, 74 110 C 78 140, 82 150, 88 150 C 94 150, 96 130, 100 100 C 104 75, 108 60, 114 60 C 120 60, 122 80, 126 110 C 130 140, 136 155, 144 155 C 150 155, 152 140, 154 130 C 158 115, 166 108, 172 112 C 178 116, 176 130, 172 140 C 168 150, 166 155, 172 156 C 178 157, 184 150, 190 140 C 194 132, 196 120, 198 112 C 200 104, 206 104, 208 112 C 210 120, 208 130, 206 138 C 204 146, 206 152, 212 152 C 218 152, 222 140, 226 120 C 230 100, 234 70, 238 60 C 242 50, 246 60, 248 80 C 250 100, 252 130, 254 145 C 256 155, 262 156, 268 150 C 272 144, 276 120, 280 90 C 284 60, 288 40, 292 40 C 296 40, 296 60, 296 90 C 296 120, 298 140, 302 148 C 306 156, 312 150, 316 140 C 320 130, 322 120, 326 118 C 330 116, 332 124, 332 134 C 332 144, 334 152, 340 152 C 346 152, 350 142, 352 132 C 356 118, 364 112, 370 116 C 376 120, 374 132, 370 142 C 366 152, 366 156, 372 156 C 378 156, 384 148, 390 138 C 430 70, 440 50, 460 45 C 470 43, 478 63, 474 75 C 470 84, 458 81, 452 72 C 446 60, 456 44, 470 44 C 484 44, 490 60, 488 80 C 486 105, 478 130, 466 145 C 458 155, 448 158, 442 152 C 436 146, 440 136, 448 132 C 456 128, 466 132, 472 138 C 478 144, 482 140, 486 132 C 490 122, 498 116, 504 120 C 510 124, 508 136, 504 144 C 500 152, 500 158, 506 158 C 512 158, 518 150, 524 140 C 528 132, 530 120, 532 112 C 534 104, 540 104, 542 112 C 544 120, 542 130, 540 138 C 538 146, 540 152, 546 152 C 552 152, 556 144, 558 134 C 562 120, 570 114, 576 118 C 582 122, 580 134, 576 142 C 572 150, 574 156, 580 156 C 586 156, 590 146, 592 134 C 594 122, 596 112, 600 112 C 604 112, 604 122, 602 134 C 600 146, 602 154, 608 154 C 614 154, 618 144, 620 134 C 624 120, 632 114, 638 118 C 644 122, 642 134, 638 142 C 634 150, 634 156, 640 156 C 646 156, 652 148, 658 138 C 666 128, 670 118, 668 110 C 666 102, 658 104, 656 112 C 654 122, 662 132, 670 136" fill="none" stroke="#B8935A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#inkTexture)"/>
-        <path class="sig-detail" pathLength="1" d="M 220 100 C 230 96, 245 94, 256 96" fill="none" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round"/>
-        <path class="sig-detail" pathLength="1" d="M 600 96 C 601 94, 603 94, 604 96 C 605 98, 603 100, 601 100 C 599 100, 599 98, 600 96" fill="none" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round"/>
-        <path class="sig-underline" pathLength="1" d="M 60 180 C 180 188, 340 186, 460 178 C 540 172, 610 164, 650 152 C 662 148, 668 142, 664 136" fill="none" stroke="#B8935A" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
-        <path class="sig-shimmer" pathLength="1" d="M 40 160 C 45 100, 50 60, 58 55 C 66 50, 70 70, 74 110 C 78 140, 82 150, 88 150 C 94 150, 96 130, 100 100 C 104 75, 108 60, 114 60 C 120 60, 122 80, 126 110 C 130 140, 136 155, 144 155 C 150 155, 152 140, 154 130 C 158 115, 166 108, 172 112 C 178 116, 176 130, 172 140 C 168 150, 166 155, 172 156 C 178 157, 184 150, 190 140 C 194 132, 196 120, 198 112 C 200 104, 206 104, 208 112 C 210 120, 208 130, 206 138 C 204 146, 206 152, 212 152 C 218 152, 222 140, 226 120 C 230 100, 234 70, 238 60 C 242 50, 246 60, 248 80 C 250 100, 252 130, 254 145 C 256 155, 262 156, 268 150 C 272 144, 276 120, 280 90 C 284 60, 288 40, 292 40 C 296 40, 296 60, 296 90 C 296 120, 298 140, 302 148 C 306 156, 312 150, 316 140 C 320 130, 322 120, 326 118 C 330 116, 332 124, 332 134 C 332 144, 334 152, 340 152 C 346 152, 350 142, 352 132 C 356 118, 364 112, 370 116 C 376 120, 374 132, 370 142 C 366 152, 366 156, 372 156 C 378 156, 384 148, 390 138 C 430 70, 440 50, 460 45 C 470 43, 478 63, 474 75 C 470 84, 458 81, 452 72 C 446 60, 456 44, 470 44 C 484 44, 490 60, 488 80 C 486 105, 478 130, 466 145 C 458 155, 448 158, 442 152 C 436 146, 440 136, 448 132 C 456 128, 466 132, 472 138 C 478 144, 482 140, 486 132 C 490 122, 498 116, 504 120 C 510 124, 508 136, 504 144 C 500 152, 500 158, 506 158 C 512 158, 518 150, 524 140 C 528 132, 530 120, 532 112 C 534 104, 540 104, 542 112 C 544 120, 542 130, 540 138 C 538 146, 540 152, 546 152 C 552 152, 556 144, 558 134 C 562 120, 570 114, 576 118 C 582 122, 580 134, 576 142 C 572 150, 574 156, 580 156 C 586 156, 590 146, 592 134 C 594 122, 596 112, 600 112 C 604 112, 604 122, 602 134 C 600 146, 602 154, 608 154 C 614 154, 618 144, 620 134 C 624 120, 632 114, 638 118 C 644 122, 642 134, 638 142 C 634 150, 634 156, 640 156 C 646 156, 652 148, 658 138 C 666 128, 670 118, 668 110 C 666 102, 658 104, 656 112 C 654 122, 662 132, 670 136" fill="none" stroke="url(#goldShine)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <g class="sig-nib">
-          <circle r="5" fill="#0A0A0A"/><circle r="2.5" fill="#B8935A"/>
-          <animateMotion dur="3.2s" fill="freeze" calcMode="linear" path="M 40 160 C 45 100, 50 60, 58 55 C 66 50, 70 70, 74 110 C 78 140, 82 150, 88 150 C 94 150, 96 130, 100 100 C 104 75, 108 60, 114 60 C 120 60, 122 80, 126 110 C 130 140, 136 155, 144 155 C 150 155, 152 140, 154 130 C 158 115, 166 108, 172 112 C 178 116, 176 130, 172 140 C 168 150, 166 155, 172 156 C 178 157, 184 150, 190 140 C 194 132, 196 120, 198 112 C 200 104, 206 104, 208 112 C 210 120, 208 130, 206 138 C 204 146, 206 152, 212 152 C 218 152, 222 140, 226 120 C 230 100, 234 70, 238 60 C 242 50, 246 60, 248 80 C 250 100, 252 130, 254 145 C 256 155, 262 156, 268 150 C 272 144, 276 120, 280 90 C 284 60, 288 40, 292 40 C 296 40, 296 60, 296 90 C 296 120, 298 140, 302 148 C 306 156, 312 150, 316 140 C 320 130, 322 120, 326 118 C 330 116, 332 124, 332 134 C 332 144, 334 152, 340 152 C 346 152, 350 142, 352 132 C 356 118, 364 112, 370 116 C 376 120, 374 132, 370 142 C 366 152, 366 156, 372 156 C 378 156, 384 148, 390 138 C 430 70, 440 50, 460 45 C 470 43, 478 63, 474 75 C 470 84, 458 81, 452 72 C 446 60, 456 44, 470 44 C 484 44, 490 60, 488 80 C 486 105, 478 130, 466 145 C 458 155, 448 158, 442 152 C 436 146, 440 136, 448 132 C 456 128, 466 132, 472 138 C 478 144, 482 140, 486 132 C 490 122, 498 116, 504 120 C 510 124, 508 136, 504 144 C 500 152, 500 158, 506 158 C 512 158, 518 150, 524 140 C 528 132, 530 120, 532 112 C 534 104, 540 104, 542 112 C 544 120, 542 130, 540 138 C 538 146, 540 152, 546 152 C 552 152, 556 144, 558 134 C 562 120, 570 114, 576 118 C 582 122, 580 134, 576 142 C 572 150, 574 156, 580 156 C 586 156, 590 146, 592 134 C 594 122, 596 112, 600 112 C 604 112, 604 122, 602 134 C 600 146, 602 154, 608 154 C 614 154, 618 144, 620 134 C 624 120, 632 114, 638 118 C 644 122, 642 134, 638 142 C 634 150, 634 156, 640 156 C 646 156, 652 148, 658 138 C 666 128, 670 118, 668 110 C 666 102, 658 104, 656 112 C 654 122, 662 132, 670 136"/>
-        </g>
-      </svg>
-
-      <p class="sig-name mt-6 font-serif text-3xl md:text-4xl text-lua-ink tracking-wide">Martha García</p>
-      <p class="sig-role text-[10px] tracking-[0.5em] uppercase text-lua-gold mt-3">Fundadora · Lúa Atelier</p>
-      <p class="sig-place text-[10px] tracking-[0.3em] uppercase text-lua-smoke mt-1">Cali, Colombia</p>
-    </div>
-  </div>
-</section>
-
 <!-- ============ CATÁLOGO ============ -->
 <section id="coleccion" class="py-24 bg-lua-ivory">
   <div class="max-w-7xl mx-auto px-6">
@@ -275,8 +245,69 @@ body { background: #FFFFFF; color: #0A0A0A; }
   <div id="orbitCarousel" class="c3d h-[500px] md:h-[600px]"></div>
 </section>
 
+<!-- ============ HISTORIA ============ -->
+<section id="historia" class="py-24 md:py-32 bg-lua-ivory">
+  <div class="max-w-4xl mx-auto px-6 text-center">
+    <div class="hairline mx-auto mb-8"></div>
+    <p class="text-[10px] tracking-[0.5em] uppercase text-lua-gold mb-8">La Maison</p>
+    <h2 class="font-serif text-4xl md:text-6xl font-light text-lua-ink leading-tight mb-16">
+      Un sueño tejido<br><span class="italic">con arte y pasión</span>
+    </h2>
+
+    <div class="typewriter-text text-left">
+      <p data-text="Un sueño tejido con arte y pasión. Lúa nació en Cali, Colombia, hace tres años, como un hobby que se transformó en un proyecto lleno de amor y creatividad."></p>
+      <p data-text="Desde pequeña, el arte ha sido parte de mi vida. La pintura y el vitral despertaron en mí la pasión por crear y transformar materiales en piezas únicas. Hoy encuentro en el tejido a mano una nueva forma de expresar esa sensibilidad artística."></p>
+      <p data-text="Soy madre, mujer creativa y apasionada por los detalles. Cada bolso de Lúa nace de la dedicación, la inspiración y el cariño por lo artesanal."></p>
+      <p data-text="Su nombre, que significa Luna en gallego, es un homenaje a mis abuelos maternos y a mis raíces familiares. Una conexión con Galicia que hoy se une a mi identidad colombiana."></p>
+      <p data-text="Lúa es mi historia convertida en arte, tejida puntada a puntada."></p>
+    </div>
+
+    <!-- ============ FIRMA INICIALES M. G. Q. ============ -->
+    <div id="signatureBlock" class="mt-24 flex flex-col items-center">
+      <div class="hairline mb-14"></div>
+
+      <div class="ink-seal mb-6 flex items-center justify-center">
+        <img src="/images/logo/lua-logo-dark.png" alt="Sello Lúa" class="w-20 h-20 logo">
+      </div>
+
+      <div class="w-full flex justify-center">
+        <svg viewBox="0 0 380 180" class="w-72 md:w-[420px]" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="inkTexture">
+              <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise"/>
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2"/>
+            </filter>
+          </defs>
+
+          <path class="sig-letter sig-m" pathLength="1"
+            d="M 30 130 C 35 90, 45 60, 55 50 C 60 45, 65 50, 70 60 C 75 75, 80 90, 85 100 C 90 90, 95 75, 100 60 C 105 50, 110 45, 115 50 C 125 60, 135 90, 140 130"
+            filter="url(#inkTexture)"/>
+          <circle class="sig-dot sig-dot1" cx="150" cy="130" r="4"/>
+
+          <path class="sig-letter sig-g" pathLength="1"
+            d="M 200 60 C 180 50, 165 55, 160 70 C 155 85, 160 100, 175 110 C 190 120, 210 120, 220 110 C 225 105, 225 95, 220 90 C 215 85, 205 85, 200 90 C 195 95, 195 105, 200 110 C 205 115, 215 115, 220 110"
+            filter="url(#inkTexture)"/>
+          <circle class="sig-dot sig-dot2" cx="235" cy="130" r="4"/>
+
+          <path class="sig-letter sig-q" pathLength="1"
+            d="M 290 70 C 270 60, 255 65, 250 80 C 245 95, 250 110, 265 120 C 280 130, 300 130, 310 120 C 320 110, 320 90, 310 80 C 300 70, 285 70, 275 80 C 265 90, 265 105, 275 115 C 285 125, 300 125, 310 115 C 315 110, 320 100, 325 95 C 330 90, 335 95, 330 105 C 325 115, 315 125, 305 130"
+            filter="url(#inkTexture)"/>
+          <circle class="sig-dot sig-dot3" cx="345" cy="130" r="4"/>
+
+          <path class="sig-underline" pathLength="1"
+            d="M 30 150 C 100 155, 200 155, 300 150 C 330 148, 350 145, 360 140"/>
+        </svg>
+      </div>
+
+      <p class="sig-name mt-6 font-serif text-3xl md:text-4xl text-lua-ink tracking-wide">Martha García</p>
+      <p class="sig-role text-[10px] tracking-[0.5em] uppercase text-lua-gold mt-3">Fundadora · Lúa Atelier</p>
+      <p class="sig-place text-[10px] tracking-[0.3em] uppercase text-lua-smoke mt-1">Cali, Colombia</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ CONTACTO ============ -->
-<section id="contacto" class="py-24 bg-lua-ivory">
+<section id="contacto" class="py-24 bg-white">
   <div class="max-w-2xl mx-auto px-6 text-center">
     <p class="text-[10px] tracking-[0.5em] uppercase text-lua-gold mb-4">Contacto</p>
     <h2 class="font-serif text-4xl md:text-5xl font-light text-lua-ink mb-8">Hablemos de tu <span class="italic">pieza</span></h2>
@@ -292,7 +323,7 @@ body { background: #FFFFFF; color: #0A0A0A; }
 <!-- FOOTER -->
 <footer class="bg-lua-ink text-white py-12">
   <div class="max-w-7xl mx-auto px-6 text-center">
-    <img src="/images/logo/lua-logo-full.png" alt="Lúa" class="h-32 md:h-40 mx-auto mb-6 logo-invert" onerror="this.src='/images/logo/lua-logo-full.jpg'">
+    <img src="/images/logo/lua-logo-light.png" alt="Lúa" class="h-32 md:h-40 mx-auto mb-6 logo">
     <p class="font-serif text-2xl tracking-widest mb-2">Lúa Design</p>
     <p class="text-xs tracking-[0.3em] uppercase text-white/50 mb-8">Atelier · Cali · Colombia</p>
     <p class="text-xs text-white/30">© 2026 Lúa Design Col. Hecho a mano, con identidad propia.</p>
