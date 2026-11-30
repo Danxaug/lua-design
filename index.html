@@ -424,7 +424,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 /* Contenedor del menú móvil */
 .mobile-menu {
   position: fixed;
-  top: 80px; /* Justo debajo del navbar */
+  top: 80px;
   left: 0;
   right: 0;
   background: rgba(255, 255, 255, 0.98);
@@ -434,11 +434,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   opacity: 0;
   visibility: hidden;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 40;
+  z-index: 45;
   padding: 2rem 1rem;
   box-shadow: 0 10px 40px rgba(10, 10, 10, 0.05);
 }
-
 .mobile-menu.open {
   transform: translateY(0);
   opacity: 1;
@@ -865,25 +864,32 @@ buildCarousel('panoramaCarousel', Array.from({length:13},(_,i)=>({src:`/images/h
 buildCarousel('orbitCarousel', Array.from({length:10},(_,i)=>({src:`/images/lifestyle/mujer-lua-${String(i+1).padStart(2,'0')}.jpg`,alt:`Mujer Lúa modelo número ${i+1}`,title:`N° ${String(i+1).padStart(2,'0')}`,subtitle:'Mujer Lúa'})), {mode:'orbit',w:240,h:340,gap:35,r:0,speed:-0.1,perspective:1600,radius:520,tilt:-12,captions:true});
 
 /* ============ 11. MENÚ MÓVIL ============ */
-const mobileBtn = document.getElementById('mobileMenuBtn');
-const mobileMenu = document.getElementById('mobileMenu');
+document.addEventListener('DOMContentLoaded', () => {
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
 
-if (mobileBtn && mobileMenu) {
-  mobileBtn.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('open');
-    mobileBtn.classList.toggle('active');
-    mobileBtn.setAttribute('aria-expanded', isOpen);
-  });
-
-  // Cerrar menú al hacer clic en un enlace
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenu.classList.remove('open');
-      mobileBtn.classList.remove('active');
-      mobileBtn.setAttribute('aria-expanded', 'false');
+  if (mobileBtn && mobileMenu) {
+    console.log('✅ Menú móvil inicializado');
+    
+    mobileBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      mobileBtn.classList.toggle('active');
+      mobileBtn.setAttribute('aria-expanded', isOpen);
+      console.log('Menú abierto:', isOpen);
     });
-  });
-}
+
+    // Cerrar menú al hacer clic en un enlace
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        mobileBtn.classList.remove('active');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  } else {
+    console.error('❌ No se encontró el botón o menú móvil');
+  }
+});
 
 /* ============ 12. INIT ============ */
 renderCart();
