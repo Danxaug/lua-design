@@ -1,5 +1,5 @@
-Set-Content -Path "requirements.txt" -Value "fastapi==0.104.1
+fastapi==0.104.1
 uvicorn==0.24.0
 pydantic[email]==2.5.2
 loguru==0.7.2
-httpx==0.25.2"
+httpx==0.25.2
