@@ -32,7 +32,7 @@ tailwind.config = {
 html { scroll-behavior: smooth; }
 body { background: #FFFFFF; color: #0A0A0A; }
 
-/* ============ SKIP LINK (Accesibilidad) ============ */
+/* ============ SKIP LINK ============ */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -222,7 +222,7 @@ body { background: #FFFFFF; color: #0A0A0A; }
   .ink-seal, .sig-role, .sig-place { opacity: 1; transform: none; }
 }
 
-/* ============ ACCESIBILIDAD: CONTRASTE MEJORADO ============ */
+/* ============ ACCESIBILIDAD ============ */
 .text-lua-smoke {
   color: #555555 !important;
 }
@@ -367,9 +367,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .whatsapp-badge { animation: none; }
 }
 
-/* ═══════════════════════════════════════════
-   MENÚ MÓVIL HAMBURGUESA - NIVEL PREMIUM
-   ═══════════════════════════════════════════ */
+/* ============ MENÚ MÓVIL ============ */
 .mobile-menu-btn {
   display: none;
   flex-direction: column;
@@ -410,7 +408,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .hamburger::before { top: -7px; }
 .hamburger::after { top: 7px; }
 
-/* Animación a X cuando está activo */
 .mobile-menu-btn.active .hamburger { background: transparent; }
 .mobile-menu-btn.active .hamburger::before {
   top: 0;
@@ -421,7 +418,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   transform: rotate(-45deg);
 }
 
-/* Contenedor del menú móvil */
 .mobile-menu {
   position: fixed;
   top: 80px;
@@ -438,6 +434,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   padding: 2rem 1rem;
   box-shadow: 0 10px 40px rgba(10, 10, 10, 0.05);
 }
+
 .mobile-menu.open {
   transform: translateY(0);
   opacity: 1;
@@ -458,11 +455,106 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 .mobile-menu a:last-child { border-bottom: none; }
 .mobile-menu a:hover { color: #B8935A; }
+
+/* ============ POPUP CAPTURA DE CORREOS ============ */
+.email-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 1rem;
+}
+
+.email-popup-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.email-popup-content {
+  background: #FFFFFF;
+  width: 100%;
+  max-width: 480px;
+  padding: 3rem 2.5rem;
+  position: relative;
+  transform: translateY(30px) scale(0.95);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.email-popup-overlay.open .email-popup-content {
+  transform: translateY(0) scale(1);
+}
+
+.email-popup-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 1.8rem;
+  color: #6B6B6B;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  line-height: 1;
+  padding: 0;
+}
+
+.email-popup-close:hover {
+  color: #0A0A0A;
+}
+
+.email-popup-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.email-popup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.popup-input {
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  border-bottom: 1px solid #E8E5DF;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: #0A0A0A;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.popup-input::placeholder {
+  color: #A0A0A0;
+}
+
+.popup-input:focus {
+  border-bottom-color: #B8935A;
+}
+
+@media (max-width: 480px) {
+  .email-popup-content {
+    padding: 2.5rem 1.5rem;
+  }
+  .email-popup-header h3 {
+    font-size: 2rem;
+  }
+}
 </style>
 </head>
 <body class="font-sans antialiased">
 
-<!-- ============ SKIP LINK (Accesibilidad) ============ -->
+<!-- ============ SKIP LINK ============ -->
 <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
 <!-- ============ LOADER ============ -->
@@ -480,7 +572,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
       <span class="font-serif text-4xl tracking-widest text-lua-ink">Lúa</span>
     </a>
     
-    <!-- Menú Desktop (oculto en móvil) -->
     <div class="hidden md:flex items-center gap-10 text-xs tracking-[0.2em] uppercase text-lua-ink">
       <a href="#coleccion" class="hover:text-lua-gold transition-colors">Colección</a>
       <a href="#mujeres" class="hover:text-lua-gold transition-colors">Mujeres Lúa</a>
@@ -489,7 +580,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     </div>
 
     <div class="flex items-center gap-5">
-      <!-- Botón Menú Móvil (visible solo en móvil) -->
       <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobileMenu">
         <span class="hamburger"></span>
       </button>
@@ -562,18 +652,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
       <p data-text="Lúa es mi historia convertida en arte, tejida puntada a puntada."></p>
     </div>
 
-    <!-- ============ FIRMA GREAT VIBES ============ -->
     <div id="signatureBlock" class="mt-24 flex flex-col items-center">
       <div class="hairline mb-14"></div>
-
       <div class="ink-seal mb-8 flex items-center justify-center">
         <img src="/images/logo/lua-logo-dark.png" alt="Sello de Lúa Design" class="w-24 h-24 logo">
       </div>
-
       <div class="relative w-full flex justify-center">
         <span class="signature-write">Martha García</span>
       </div>
-
       <p class="sig-role text-[10px] tracking-[0.5em] uppercase text-lua-gold mt-6">Fundadora · Lúa Atelier</p>
       <p class="sig-place text-[10px] tracking-[0.3em] uppercase text-lua-smoke mt-2">Cali, Colombia</p>
     </div>
@@ -878,7 +964,6 @@ document.addEventListener('DOMContentLoaded', () => {
       console.log('Menú abierto:', isOpen);
     });
 
-    // Cerrar menú al hacer clic en un enlace
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         mobileMenu.classList.remove('open');
@@ -891,7 +976,114 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-/* ============ 12. INIT ============ */
+/* ============ 12. POPUP CAPTURA DE CORREOS CON EXIT-INTENT ============ */
+(function() {
+  const popup = document.getElementById('emailPopup');
+  const closeBtn = document.getElementById('closeEmailPopup');
+  const form = document.getElementById('emailSubscribeForm');
+  const successMsg = document.getElementById('emailPopupSuccess');
+  
+  const STORAGE_KEY = 'lua_popup_subscribed';
+  let popupShown = false;
+  
+  function openPopup() {
+    if (localStorage.getItem(STORAGE_KEY)) return;
+    if (popupShown) return;
+    if (!popup) return;
+    
+    popupShown = true;
+    popup.classList.add('open');
+    console.log('📧 Popup abierto');
+  }
+
+  function closePopup() {
+    if (!popup) return;
+    popup.classList.remove('open');
+    localStorage.setItem(STORAGE_KEY, 'true');
+    console.log('📧 Popup cerrado');
+  }
+
+  // 1. APARECE A LOS 8 SEGUNDOS
+  setTimeout(openPopup, 8000);
+
+  // 2. EXIT-INTENT: Cuando el mouse salga por arriba (desktop)
+  document.addEventListener('mouseout', (e) => {
+    if (e.clientY <= 0 && e.relatedTarget === null) {
+      console.log('🚪 Exit intent detectado');
+      openPopup();
+    }
+  });
+
+  // 3. BEFORE UNLOAD: Cuando intente cerrar la pestaña
+  window.addEventListener('beforeunload', (e) => {
+    if (!localStorage.getItem(STORAGE_KEY) && !popupShown) {
+      openPopup();
+      e.preventDefault();
+      e.returnValue = '¿Segura que quieres irte? Tienes un 10% de descuento esperándote.';
+    }
+  });
+
+  // 4. SCROLL-UP INTENT (móvil): 3 scrolls rápidos hacia arriba
+  let lastScrollY = 0;
+  let scrollUpCount = 0;
+  
+  window.addEventListener('scroll', () => {
+    const currentScrollY = window.scrollY;
+    
+    if (currentScrollY < lastScrollY - 50) {
+      scrollUpCount++;
+      
+      if (scrollUpCount >= 3 && currentScrollY < 200) {
+        console.log('📱 Scroll-up intent detectado');
+        openPopup();
+      }
+    } else {
+      scrollUpCount = 0;
+    }
+    
+    lastScrollY = currentScrollY;
+  }, { passive: true });
+
+  // Cerrar al hacer clic en la X
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closePopup);
+  }
+
+  // Cerrar al hacer clic fuera del contenido
+  if (popup) {
+    popup.addEventListener('click', (e) => {
+      if (e.target === popup) closePopup();
+    });
+  }
+
+  // Manejar el envío del formulario
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('popupName').value;
+      const email = document.getElementById('popupEmail').value;
+      
+      console.log('✨ Nuevo suscriptor:', { name, email });
+      
+      fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre: name, email: email })
+      }).catch(err => console.log('Backend no disponible aún:', err));
+      
+      form.classList.add('hidden');
+      document.querySelector('.email-popup-header').classList.add('hidden');
+      successMsg.classList.remove('hidden');
+      
+      localStorage.setItem(STORAGE_KEY, 'true');
+      setTimeout(() => {
+        popup.classList.remove('open');
+      }, 3000);
+    });
+  }
+})();
+
+/* ============ 13. INIT ============ */
 renderCart();
 console.log('✅ Lúa Design cargado correctamente');
 </script>
@@ -914,6 +1106,43 @@ console.log('✅ Lúa Design cargado correctamente');
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
     </svg>
   </a>
+</div>
+
+<!-- ============ POPUP CAPTURA DE CORREOS ============ -->
+<div id="emailPopup" class="email-popup-overlay">
+  <div class="email-popup-content">
+    <button id="closeEmailPopup" class="email-popup-close" aria-label="Cerrar popup">×</button>
+    
+    <div class="email-popup-header">
+      <p class="text-[10px] tracking-[0.4em] uppercase text-lua-gold mb-3">Exclusivo</p>
+      <h3 class="font-serif text-3xl md:text-4xl text-lua-ink mb-3">Bienvenida al Atelier</h3>
+      <div class="hairline mx-auto mb-4"></div>
+      <p class="text-sm text-lua-smoke font-light leading-relaxed">
+        Únete a nuestro círculo y recibe un <strong class="text-lua-ink">10% de descuento</strong> en tu primera pieza, además de acceso anticipado a nuevas colecciones.
+      </p>
+    </div>
+
+    <form id="emailSubscribeForm" class="email-popup-form">
+      <div class="form-group">
+        <input type="text" id="popupName" placeholder="Tu nombre" required class="popup-input" aria-label="Tu nombre">
+      </div>
+      <div class="form-group">
+        <input type="email" id="popupEmail" placeholder="Tu correo electrónico" required class="popup-input" aria-label="Tu correo electrónico">
+      </div>
+      <button type="submit" class="btn-gold w-full py-4 text-xs tracking-[0.3em] uppercase font-semibold mt-2">
+        Unirme al Atelier
+      </button>
+      <p class="text-[9px] text-lua-smoke text-center mt-4 opacity-70">
+        Al suscribirte, aceptas recibir nuestras novedades. Puedes darte de baja en cualquier momento.
+      </p>
+    </form>
+
+    <div id="emailPopupSuccess" class="hidden text-center py-6">
+      <div class="text-4xl mb-3">✨</div>
+      <h4 class="font-serif text-2xl text-lua-ink mb-2">¡Bienvenida al círculo!</h4>
+      <p class="text-sm text-lua-smoke">Revisa tu correo. Tu código de descuento está en camino.</p>
+    </div>
+  </div>
 </div>
 </body>
 </html>
