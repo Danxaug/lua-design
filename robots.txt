@@ -1,0 +1,16 @@
+# robots.txt para Lúa Design
+# https://www.luadesign.co/robots.txt
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /backend/
+Disallow: /logs/
+Disallow: /venv/
+Disallow: /*.json$
+
+# Sitemap
+Sitemap: https://www.luadesign.co/sitemap.xml
+
+# Rate limiting para bots (10 segundos entre peticiones)
+Crawl-delay: 10

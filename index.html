@@ -253,7 +253,7 @@ input { font-family: inherit; }
 .loader-logo { animation: breathe 2s ease-in-out infinite; }
 .logo { background: transparent; }
 
-/* ============ NAVBAR (CORREGIDO) ============ */
+/* ============ NAVBAR ============ */
 .nav-glass {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   background: rgba(255,255,255,0.92); backdrop-filter: blur(20px);
@@ -276,7 +276,6 @@ input { font-family: inherit; }
 .nav-desktop a { transition: color 0.3s ease; }
 .nav-desktop a:hover { color: #B8935A; }
 
-/* Botón del carrito - CORREGIDO */
 .nav-actions { display: flex; align-items: center; gap: 1.25rem; }
 .cart-button {
   position: relative;
@@ -392,6 +391,100 @@ input { font-family: inherit; }
 }
 @media (min-width: 1024px) {
   .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ============ BOTÓN COMPARTIR ============ */
+.share-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(10, 10, 10, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(10, 10, 10, 0.08);
+}
+.share-btn:hover {
+  background: #B8935A;
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(184, 147, 90, 0.3);
+}
+.share-btn:hover svg {
+  stroke: #FFFFFF;
+}
+.share-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: #0A0A0A;
+  stroke-width: 2;
+  fill: none;
+  transition: stroke 0.3s ease;
+}
+
+/* En móvil: siempre visible */
+@media (max-width: 768px) {
+  .share-btn {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* En desktop: visible en hover */
+@media (min-width: 769px) {
+  .product-image-wrapper:hover .share-btn {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Estado "copiado" */
+.share-btn.copied {
+  background: #B8935A !important;
+}
+.share-btn.copied svg {
+  stroke: #FFFFFF !important;
+}
+
+/* ============ TOAST NOTIFICATION ============ */
+.toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0A0A0A;
+  color: #FFFFFF;
+  padding: 14px 24px;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 40px rgba(10, 10, 10, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+.toast-icon {
+  color: #B8935A;
+  font-size: 1rem;
 }
 
 /* ============ HAIRLINE ============ */
@@ -679,12 +772,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 /* ============ CATÁLOGO ============ */
 .product-image-wrapper {
   overflow: hidden; margin-bottom: 1.25rem; cursor: pointer;
+  position: relative;
 }
 .product-tag {
   position: absolute; top: 0.75rem; left: 0.75rem;
   font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
   color: #B8935A; background: rgba(255,255,255,0.9);
   padding: 0.25rem 0.75rem;
+  z-index: 5;
 }
 .product-image {
   width: 100%; height: 380px; object-fit: cover;
@@ -862,7 +957,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   </div>
 </div>
 
-<!-- ============ NAVBAR (CORREGIDO) ============ -->
+<!-- ============ NAVBAR ============ -->
 <nav class="nav-glass" role="navigation" aria-label="Navegación principal">
   <div class="nav-inner">
     <a href="#" class="nav-logo-link" aria-label="Lúa Design - Inicio">
@@ -1071,7 +1166,20 @@ a:focus-visible, button:focus-visible, input:focus-visible {
       <div>
         <input type="email" id="popupEmail" placeholder="Tu correo electrónico" required class="popup-input" aria-label="Tu correo electrónico">
       </div>
-      <button type="submit" class="btn-gold" style="margin-top:0.5rem;">
+      
+      <!-- 🍯 HONEYPOT: Campo invisible para atrapar bots -->
+      <div style="position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden;" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <!-- 🧮 MATH CAPTCHA: Pregunta de seguridad simple -->
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+        <label for="mathAnswer" style="font-size: 0.9rem; color: #555555;">Seguridad: ¿Cuánto es 3 + 4?</label>
+        <input type="number" id="mathAnswer" required class="popup-input" style="width: 80px; padding: 10px;" aria-label="Respuesta de seguridad">
+      </div>
+      
+      <button type="submit" class="btn-gold" style="margin-top:0.5rem;" id="popupSubmitBtn">
         Unirme al Atelier
       </button>
       <p style="font-size:9px;color:#555555;text-align:center;margin-top:1rem;opacity:0.7;">
@@ -1085,6 +1193,12 @@ a:focus-visible, button:focus-visible, input:focus-visible {
       <p style="font-size:0.875rem;color:#555555;">Revisa tu correo. Tu código de descuento está en camino.</p>
     </div>
   </div>
+</div>
+
+<!-- ============ TOAST NOTIFICATION ============ -->
+<div id="shareToast" class="toast" role="status" aria-live="polite">
+  <span class="toast-icon">✓</span>
+  <span id="toastMessage">Link copiado al portapapeles</span>
 </div>
 
 <!-- ============ BOTÓN WHATSAPP FLOTANTE ============ -->
@@ -1249,12 +1363,26 @@ const PRODUCTS = [
 ];
 const fmt = n => '$' + n.toLocaleString('es-CO');
 
-/* ============ 6. RENDER CATÁLOGO ============ */
+/* ============ 6. RENDER CATÁLOGO CON BOTÓN COMPARTIR ============ */
 document.getElementById('catalogGrid').innerHTML = PRODUCTS.map((p, i) => `
   <div class="product-card reveal" style="transition-delay:${(i%3)*0.08}s">
     <div class="product-image-wrapper" onclick="openLightbox('/images/products/${p.code}-01.jpg')">
       <div class="relative">
         <span class="product-tag">${p.tag}</span>
+        <button 
+          class="share-btn" 
+          onclick="event.stopPropagation(); shareProduct('${p.code}', '${p.name.replace(/'/g, "\\'")}', '${p.desc.replace(/'/g, "\\'")}', ${p.price})"
+          aria-label="Compartir bolso ${p.name}"
+          title="Compartir ${p.name}"
+        >
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+        </button>
         <img src="/images/products/${p.code}-01.jpg" alt="Bolso ${p.name} - ${p.desc} - Colores disponibles: ${p.colors}" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${i < 3 ? 'high' : 'low'}" onerror="this.onerror=null; this.src='/images/products/${p.code}-01.jpeg'" class="product-image">
       </div>
     </div>
@@ -1270,14 +1398,58 @@ document.getElementById('catalogGrid').innerHTML = PRODUCTS.map((p, i) => `
   </div>`).join('');
 document.querySelectorAll('#catalogGrid .reveal').forEach(el => io.observe(el));
 
-/* ============ 7. LIGHTBOX ============ */
+/* ============ 7. FUNCIÓN COMPARTIR PRODUCTO ============ */
+function shareProduct(code, name, desc, price) {
+  const shareUrl = `${window.location.origin}/p/${code}`;
+  const shareText = `Mira este bolso de Lúa Design: ${name} - ${fmt(price)} COP`;
+  const toast = document.getElementById('shareToast');
+  const toastMessage = document.getElementById('toastMessage');
+  
+  // Intentar Web Share API (móviles nativos)
+  if (navigator.share) {
+    navigator.share({
+      title: `${name} - Lúa Design`,
+      text: shareText,
+      url: shareUrl
+    }).catch(err => {
+      // Si el usuario cancela, no hacer nada
+      if (err.name !== 'AbortError') {
+        fallbackCopy(shareUrl, toast, toastMessage);
+      }
+    });
+  } else {
+    // Fallback: copiar al portapapeles
+    fallbackCopy(shareUrl, toast, toastMessage);
+  }
+}
+
+function fallbackCopy(url, toast, toastMessage) {
+  navigator.clipboard.writeText(url).then(() => {
+    toastMessage.textContent = '✓ Link copiado. Pégalo en WhatsApp';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }).catch(() => {
+    // Fallback final: prompt
+    const input = document.createElement('input');
+    input.value = url;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand('copy');
+    document.body.removeChild(input);
+    toastMessage.textContent = '✓ Link copiado';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  });
+}
+
+/* ============ 8. LIGHTBOX ============ */
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
 function openLightbox(src){ lightboxImg.src = src; lightboxImg.alt = 'Imagen ampliada del producto'; lightboxImg.onerror = function(){ this.src = src.replace('.jpg','.jpeg'); }; lightbox.classList.add('open'); }
 document.getElementById('closeLightbox').addEventListener('click', () => lightbox.classList.remove('open'));
 lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
 
-/* ============ 8. CARRITO ============ */
+/* ============ 9. CARRITO ============ */
 let cart = JSON.parse(localStorage.getItem('lua_cart') || '[]');
 function saveCart(){ localStorage.setItem('lua_cart', JSON.stringify(cart)); renderCart(); }
 function addToCart(code){ const p = PRODUCTS.find(x=>x.code===code); if(!p) return; const e = cart.find(x=>x.code===code); if(e) e.qty++; else cart.push({code,qty:1}); saveCart(); openCart(); }
@@ -1311,7 +1483,7 @@ document.getElementById('cartBtn').addEventListener('click', openCart);
 document.getElementById('closeCart').addEventListener('click', closeCart);
 cartOverlay.addEventListener('click', closeCart);
 
-/* ============ 9. PASARELA ============ */
+/* ============ 10. PASARELA ============ */
 const payModal=document.getElementById('payModal');
 document.getElementById('checkoutBtn').addEventListener('click', ()=>{ if(!cart.length) return;
   const total=cart.reduce((s,i)=>{const p=PRODUCTS.find(x=>x.code===i.code);return s+(p?p.price*i.qty:0);},0);
@@ -1321,10 +1493,10 @@ document.getElementById('closePay').addEventListener('click', ()=>payModal.class
 payModal.addEventListener('click', e=>{ if(e.target===payModal) payModal.classList.remove('open'); });
 document.getElementById('payForm').addEventListener('submit', async e=>{ e.preventDefault(); const btn=e.target.querySelector('button[type=submit]'); btn.textContent='Procesando...'; btn.disabled=true;
   await new Promise(r=>setTimeout(r,1800));
-  try{ await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:'Compra web',email:'cliente@lua.com',telefono:'000',mensaje:'Compra: '+cart.map(i=>{const p=PRODUCTS.find(x=>x.code===i.code);return p?p.name+' x'+i.qty:'';}).filter(Boolean).join(', ')})}); }catch(err){}
+  try{ await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':'lua_design_super_secret_key_2026_change_in_prod'},body:JSON.stringify({nombre:'Compra web',email:'cliente@lua.com',telefono:'000',mensaje:'Compra: '+cart.map(i=>{const p=PRODUCTS.find(x=>x.code===i.code);return p?p.name+' x'+i.qty:'';}).filter(Boolean).join(', ')})}); }catch(err){}
   cart=[]; saveCart(); closeCart(); document.getElementById('payForm').classList.add('hidden'); document.getElementById('paySuccess').classList.remove('hidden'); btn.textContent='Pagar Ahora'; btn.disabled=false; });
 
-/* ============ 10. CARRUSELES ============ */
+/* ============ 11. CARRUSELES ============ */
 buildCarousel('panoramaCarousel', Array.from({length:13},(_,i)=>({src:'/images/hero/hero-'+String(i+1).padStart(2,'0')+'.jpg',alt:'Bolso Lúa número '+(i+1)})), {mode:'panorama',w:260,h:360,gap:20,r:0,speed:-0.15,perspective:1500,radius:560,tilt:0,captions:false});
 const mujeresItems = Array.from({length:10}, (_,i) => {
   const num = String(i+1).padStart(2,'0');
@@ -1338,7 +1510,7 @@ const mujeresItems = Array.from({length:10}, (_,i) => {
 });
 buildCarousel('orbitCarousel', mujeresItems, {mode:'orbit',w:240,h:340,gap:35,r:0,speed:-0.1,perspective:1600,radius:520,tilt:-12,captions:true});
 
-/* ============ 11. MENÚ MÓVIL ============ */
+/* ============ 12. MENÚ MÓVIL ============ */
 document.addEventListener('DOMContentLoaded', () => {
   const mobileBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
@@ -1360,7 +1532,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-/* ============ 12. POPUP ============ */
+/* ============ 13. POPUP CON HONEYPOT + MATH CAPTCHA ============ */
 document.addEventListener('DOMContentLoaded', () => {
   const popup = document.getElementById('emailPopup');
   const closeBtn = document.getElementById('closeEmailPopup');
@@ -1376,15 +1548,19 @@ document.addEventListener('DOMContentLoaded', () => {
     popupShown = true;
     popup.classList.add('open');
   }
+  
   function closePopup() {
     if (!popup) return;
     popup.classList.remove('open');
     localStorage.setItem(STORAGE_KEY, 'true');
   }
+  
   setTimeout(openPopup, 8000);
+  
   document.addEventListener('mouseout', (e) => {
     if (e.clientY <= 0 && e.relatedTarget === null) openPopup();
   });
+  
   window.addEventListener('beforeunload', (e) => {
     if (!localStorage.getItem(STORAGE_KEY) && !popupShown) {
       openPopup();
@@ -1392,6 +1568,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.returnValue = '¿Segura que quieres irte? Tienes un 10% de descuento esperándote.';
     }
   });
+  
   let lastScrollY = 0, scrollUpCount = 0;
   window.addEventListener('scroll', () => {
     const currentScrollY = window.scrollY;
@@ -1401,31 +1578,76 @@ document.addEventListener('DOMContentLoaded', () => {
     } else { scrollUpCount = 0; }
     lastScrollY = currentScrollY;
   }, { passive: true });
+  
   if (closeBtn) closeBtn.addEventListener('click', closePopup);
   if (popup) popup.addEventListener('click', (e) => { if (e.target === popup) closePopup(); });
+  
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      
+      const honeypot = document.getElementById('website').value;
+      if (honeypot) {
+        console.log('🤖 Bot detectado por Honeypot');
+        return;
+      }
+      
+      const mathAnswer = document.getElementById('mathAnswer').value;
+      if (mathAnswer !== '7') {
+        alert('Respuesta de seguridad incorrecta. Por favor intenta de nuevo.');
+        document.getElementById('mathAnswer').value = '';
+        return;
+      }
+      
       const name = document.getElementById('popupName').value;
       const email = document.getElementById('popupEmail').value;
+      const submitBtn = document.getElementById('popupSubmitBtn');
+      
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+      
       console.log('✨ Nuevo suscriptor:', { name, email });
+      
       fetch('/api/subscribe', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nombre: name, email: email })
-      }).catch(err => console.log('Backend no disponible aún:', err));
-      form.classList.add('hidden');
-      document.querySelector('.email-popup-header').classList.add('hidden');
-      successMsg.classList.remove('hidden');
-      localStorage.setItem(STORAGE_KEY, 'true');
-      setTimeout(() => popup.classList.remove('open'), 3000);
+        headers: { 
+          'Content-Type': 'application/json',
+          'X-API-Key': 'lua_design_super_secret_key_2026_change_in_prod'
+        },
+        body: JSON.stringify({ 
+          nombre: name, 
+          email: email,
+          honeypot: honeypot,
+          math_answer: mathAnswer
+        })
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.status === 'success') {
+          form.classList.add('hidden');
+          document.querySelector('.email-popup-header').classList.add('hidden');
+          successMsg.classList.remove('hidden');
+          localStorage.setItem(STORAGE_KEY, 'true');
+          setTimeout(() => popup.classList.remove('open'), 3000);
+        } else {
+          alert('Error: ' + (data.message || 'Intenta de nuevo'));
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Unirme al Atelier';
+        }
+      })
+      .catch(err => {
+        console.log('Error:', err);
+        alert('Error de conexión. Intenta de nuevo.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Unirme al Atelier';
+      });
     });
   }
 });
 
-/* ============ 13. INIT ============ */
+/* ============ 14. INIT ============ */
 renderCart();
-console.log('✅ Lúa Design cargado correctamente — SEO + Navbar corregido');
+console.log('✅ Lúa Design cargado correctamente — Con botón de compartir');
 </script>
 </body>
 </html>
