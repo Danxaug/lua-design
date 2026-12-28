@@ -9,7 +9,8 @@ import os
 import re
 import sys
 import time
-from typing import Dict, List
+from typing import Dict, List, Optional
+import urllib.parse
 
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -118,7 +119,7 @@ BANNED_EMAIL_DOMAINS = {
 class LeadModel(BaseModel):
     nombre: str = Field(..., min_length=2, max_length=100)
     email: str = Field(..., min_length=5, max_length=100)
-    telefono: str = Field(..., min_length=7, max_length=20)
+    telefono: str = Field(..., min_length=7, max_length=25)
     mensaje: str = Field(..., min_length=10, max_length=2000)
     honeypot: str = ""
     math_answer: str = ""
@@ -142,7 +143,7 @@ class LeadModel(BaseModel):
     @validator("telefono")
     def validate_telefono(cls, v: str) -> str:
         cleaned = v.strip()
-        if not re.match(r"^\+?[0-9\s\-\(\)]{7,20}$", cleaned):
+        if not re.match(r"^\+?[0-9\s\-\(\)]{7,25}$", cleaned):
             raise ValueError("Teléfono inválido")
         return cleaned
 
@@ -154,6 +155,7 @@ class LeadModel(BaseModel):
 class SubscribeModel(BaseModel):
     nombre: str = Field(..., min_length=2, max_length=100)
     email: str = Field(..., min_length=5, max_length=100)
+    telefono: Optional[str] = Field("", max_length=25)
     honeypot: str = ""
     math_answer: str = ""
 
@@ -172,6 +174,15 @@ class SubscribeModel(BaseModel):
         if v.split("@")[-1] in BANNED_EMAIL_DOMAINS:
             raise ValueError("Email no válido")
         return v
+
+    @validator("telefono")
+    def validate_telefono(cls, v: Optional[str]) -> str:
+        cleaned = (v or "").strip()
+        if not cleaned:
+            return ""
+        if not re.match(r"^\+?[0-9\s\-\(\)]{7,25}$", cleaned):
+            raise ValueError("Teléfono inválido")
+        return cleaned
 
 
 # ═══════════════════════════════════════════
@@ -310,8 +321,13 @@ async def serve_product_page(product_code: str):
     price_fmt = format_price(price_num)
     canonical = f"{SITE_URL}/p/{product_code}"
     image_url = f"{SITE_URL}{product['image']}"
-    wa_text = f"Hola Martha, me interesa el bolso {product['name']} ({price_fmt} COP) de Lúa Design."
-    wa_url = f"https://wa.me/{WHATSAPP_NUMBER}?text={wa_text.replace(' ', '%20')}"
+
+    # Mensaje con URL del producto para que WhatsApp cargue la vista previa Open Graph
+    wa_text = (
+        f"Hola Martha, me interesa el bolso {product['name']} "
+        f"({price_fmt} COP) de Lúa Design.\n{canonical}"
+    )
+    wa_url = f"https://wa.me/{WHATSAPP_NUMBER}?text={urllib.parse.quote(wa_text)}"
 
     html = f"""<!DOCTYPE html>
 <html lang="es">
@@ -326,6 +342,8 @@ async def serve_product_page(product_code: str):
 <meta property="og:title" content="{name} — Lúa Design">
 <meta property="og:description" content="{desc} Precio: {price_fmt} COP">
 <meta property="og:image" content="{image_url}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="es_CO">
 <meta name="twitter:card" content="summary_large_image">
@@ -418,7 +436,7 @@ async def create_lead(lead: LeadModel, request: Request):
         raise HTTPException(status_code=400, detail="Error de validación.")
     if lead.math_answer != "7":
         raise HTTPException(status_code=400, detail="Respuesta de seguridad incorrecta.")
-    logger.info(f"Lead recibido: {lead.nombre} | {lead.email} | {client_ip}")
+    logger.info(f"Lead recibido: {lead.nombre} | {lead.email} | {lead.telefono} | {client_ip}")
     return {"status": "success", "message": "Mensaje recibido. Te contactaremos pronto."}
 
 
@@ -432,7 +450,10 @@ async def subscribe_newsletter(subscribe: SubscribeModel, request: Request):
         raise HTTPException(status_code=400, detail="Error de validación.")
     if subscribe.math_answer != "7":
         raise HTTPException(status_code=400, detail="Respuesta de seguridad incorrecta.")
-    logger.info(f"Suscripción recibida: {subscribe.nombre} | {subscribe.email} | {client_ip}")
+    logger.info(
+        f"Suscripción recibida: {subscribe.nombre} | {subscribe.email} | "
+        f"{subscribe.telefono or 'sin teléfono'} | {client_ip}"
+    )
     return {
         "status": "success",
         "message": "¡Bienvenida al círculo de Lúa Design! Pronto recibirás nuestras nuevas colecciones.",

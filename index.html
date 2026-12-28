@@ -1173,7 +1173,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   </div>
 </div>
 
-<!-- ============ POPUP CAPTURA DE CORREOS ============ -->
+<!-- ============ POPUP CAPTURA DE CORREOS Y WHATSAPP INTERNACIONAL ============ -->
 <div id="emailPopup" class="email-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="emailPopupTitle">
   <div class="email-popup-content">
     <button id="closeEmailPopup" class="email-popup-close" aria-label="Cerrar popup">×</button>
@@ -1194,6 +1194,35 @@ a:focus-visible, button:focus-visible, input:focus-visible {
       </div>
       <div>
         <input type="email" id="popupEmail" placeholder="Tu correo electrónico" required class="popup-input" aria-label="Tu correo electrónico">
+      </div>
+      <div style="display:flex;gap:0.75rem;align-items:flex-end;">
+        <div style="width:110px;flex-shrink:0;">
+          <input list="countryCodes" id="popupCountryCode" value="+57" placeholder="+57" class="popup-input" aria-label="Indicativo de país" style="font-size:0.9rem;">
+          <datalist id="countryCodes">
+            <option value="+57">Colombia</option>
+            <option value="+1">Estados Unidos / Canadá</option>
+            <option value="+34">España</option>
+            <option value="+52">México</option>
+            <option value="+54">Argentina</option>
+            <option value="+56">Chile</option>
+            <option value="+51">Perú</option>
+            <option value="+593">Ecuador</option>
+            <option value="+507">Panamá</option>
+            <option value="+506">Costa Rica</option>
+            <option value="+58">Venezuela</option>
+            <option value="+55">Brasil</option>
+            <option value="+598">Uruguay</option>
+            <option value="+591">Bolivia</option>
+            <option value="+595">Paraguay</option>
+            <option value="+44">Reino Unido</option>
+            <option value="+33">Francia</option>
+            <option value="+49">Alemania</option>
+            <option value="+39">Italia</option>
+          </datalist>
+        </div>
+        <div style="flex:1;">
+          <input type="tel" id="popupPhone" placeholder="WhatsApp / Teléfono (opcional)" class="popup-input" aria-label="Tu número de WhatsApp o teléfono">
+        </div>
       </div>
       
       <!-- HONEYPOT: Campo invisible para atrapar bots -->
@@ -1569,7 +1598,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-/* ============ 13. POPUP CON HONEYPOT + MATH CAPTCHA ============ */
+/* ============ 13. POPUP CON TELÉFONO INTERNACIONAL + HONEYPOT + MATH CAPTCHA ============ */
 document.addEventListener('DOMContentLoaded', () => {
   const popup = document.getElementById('emailPopup');
   const closeBtn = document.getElementById('closeEmailPopup');
@@ -1629,6 +1658,9 @@ document.addEventListener('DOMContentLoaded', () => {
       
       const name = document.getElementById('popupName').value;
       const email = document.getElementById('popupEmail').value;
+      const rawCode = (document.getElementById('popupCountryCode').value || '+57').trim().split(' ')[0];
+      const rawPhone = (document.getElementById('popupPhone').value || '').trim();
+      const fullPhone = rawPhone ? `${rawCode} ${rawPhone}` : '';
       const submitBtn = document.getElementById('popupSubmitBtn');
       
       submitBtn.disabled = true;
@@ -1640,6 +1672,7 @@ document.addEventListener('DOMContentLoaded', () => {
         body: JSON.stringify({ 
           nombre: name, 
           email: email,
+          telefono: fullPhone,
           honeypot: honeypot,
           math_answer: mathAnswer
         })
