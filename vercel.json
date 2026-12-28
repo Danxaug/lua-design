@@ -19,22 +19,28 @@
       "use": "@vercel/static"
     },
     {
-      "src": "robots.txt",
+      "src": "js/**",
       "use": "@vercel/static"
     },
     {
-      "src": "sitemap.xml",
+      "src": "videos/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "robots.txt",
       "use": "@vercel/static"
     }
   ],
   "routes": [
     { "src": "/api/(.*)", "dest": "backend/main.py" },
     { "src": "/p/(.*)", "dest": "backend/main.py" },
+    { "src": "/sitemap.xml", "dest": "backend/main.py" },
     { "src": "/health", "dest": "backend/main.py" },
     { "src": "/images/(.*)", "dest": "/images/$1" },
     { "src": "/css/(.*)", "dest": "/css/$1" },
+    { "src": "/js/(.*)", "dest": "/js/$1" },
+    { "src": "/videos/(.*)", "dest": "/videos/$1" },
     { "src": "/robots.txt", "dest": "/robots.txt" },
-    { "src": "/sitemap.xml", "dest": "/sitemap.xml" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }

@@ -63,6 +63,7 @@
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Cali",
+    "addressRegion": "Valle del Cauca",
     "addressCountry": "CO"
   },
   "contactPoint": {
@@ -71,7 +72,9 @@
     "contactType": "customer service",
     "availableLanguage": "Spanish"
   },
-  "sameAs": []
+  "sameAs": [
+    "https://www.instagram.com/lua.design.col/"
+  ]
 }
 </script>
 
@@ -106,6 +109,48 @@
     {"@type": "ListItem", "position": 3, "name": "Mujeres Lúa", "item": "https://www.luadesign.co/#mujeres"},
     {"@type": "ListItem", "position": 4, "name": "Atelier", "item": "https://www.luadesign.co/#historia"},
     {"@type": "ListItem", "position": 5, "name": "Contacto", "item": "https://www.luadesign.co/#contacto"}
+  ]
+}
+</script>
+
+<!-- Schema.org: FAQPage (GEO) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿De qué materiales están hechos los bolsos de Lúa Design?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cada bolso se teje 100% a mano en Cali, Colombia, utilizando trapillo premium, cordón trenzado de alta densidad, cintas aterciopeladas, macramé y lurex de alta reflexión, según el diseño de cada referencia."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se lavan y cuidan los bolsos de crochet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Recomendamos limpieza suave a mano con paño húmedo y jabón neutro, secado a la sombra sobre una superficie plana y evitar lavadora o blanqueadores para conservar la forma y el brillo de la fibra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Hacen envíos en Cali y toda Colombia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Despachamos domicilios en Cali y envíos nacionales a toda Colombia. Cada pieza se elabora bajo pedido o con stock limitado; puedes confirmar tiempos de entrega por WhatsApp al +57 316 833 1986."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Los bolsos de Lúa Design tienen descuentos o rebajas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nuestras piezas son ediciones artesanales hechas a mano con precios fijos entre $165.000 y $235.000 COP, reflejando las horas de trabajo manual y la calidad de los materiales."
+      }
+    }
   ]
 }
 </script>
@@ -431,29 +476,14 @@ input { font-family: inherit; }
   transition: stroke 0.3s ease;
 }
 
-/* En móvil: siempre visible */
 @media (max-width: 768px) {
-  .share-btn {
-    opacity: 1;
-    transform: scale(1);
-  }
+  .share-btn { opacity: 1; transform: scale(1); }
 }
-
-/* En desktop: visible en hover */
 @media (min-width: 769px) {
-  .product-image-wrapper:hover .share-btn {
-    opacity: 1;
-    transform: scale(1);
-  }
+  .product-image-wrapper:hover .share-btn { opacity: 1; transform: scale(1); }
 }
-
-/* Estado "copiado" */
-.share-btn.copied {
-  background: #B8935A !important;
-}
-.share-btn.copied svg {
-  stroke: #FFFFFF !important;
-}
+.share-btn.copied { background: #B8935A !important; }
+.share-btn.copied svg { stroke: #FFFFFF !important; }
 
 /* ============ TOAST NOTIFICATION ============ */
 .toast {
@@ -482,10 +512,7 @@ input { font-family: inherit; }
   visibility: visible;
   transform: translateX(-50%) translateY(0);
 }
-.toast-icon {
-  color: #B8935A;
-  font-size: 1rem;
-}
+.toast-icon { color: #B8935A; font-size: 1rem; }
 
 /* ============ HAIRLINE ============ */
 .hairline { width: 40px; height: 1px; background: #B8935A; margin-left: auto; margin-right: auto; }
@@ -788,6 +815,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.875rem; color: #0A0A0A; margin-bottom: 0.25rem;
 }
+.product-name a { transition: color 0.3s ease; }
+.product-name a:hover { color: #B8935A; }
 .product-desc {
   font-size: 0.75rem; color: #555555; margin-bottom: 0.75rem; font-weight: 300;
 }
@@ -1028,7 +1057,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   <div id="orbitCarousel" class="c3d" style="height:500px;" role="region" aria-label="Carrusel de mujeres usando bolsos Lúa"></div>
 </section>
 
-<!-- ============ HISTORIA ============ -->
+<!-- ============ HISTORIA (texto real indexable para SEO/GEO) ============ -->
 <section id="historia" class="section-bg-ivory" style="padding:6rem 0;">
   <div class="container-narrow text-center">
     <div class="hairline" style="margin-bottom:2rem;"></div>
@@ -1038,11 +1067,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     </h2>
 
     <div class="typewriter-text">
-      <p data-text="Un sueño tejido con arte y pasión. Lúa nació en Cali, Colombia, hace tres años, como un hobby que se transformó en un proyecto lleno de amor y creatividad."></p>
-      <p data-text="Desde pequeña, el arte ha sido parte de mi vida. La pintura y el vitral despertaron en mí la pasión por crear y transformar materiales en piezas únicas. Hoy encuentro en el tejido a mano una nueva forma de expresar esa sensibilidad artística."></p>
-      <p data-text="Soy madre, mujer creativa y apasionada por los detalles. Cada bolso de Lúa nace de la dedicación, la inspiración y el cariño por lo artesanal."></p>
-      <p data-text="Su nombre, que significa Luna en gallego, es un homenaje a mis abuelos maternos y a mis raíces familiares. Una conexión con Galicia que hoy se une a mi identidad colombiana."></p>
-      <p data-text="Lúa es mi historia convertida en arte, tejida puntada a puntada."></p>
+      <p data-text="Un sueño tejido con arte y pasión. Lúa nació en Cali, Colombia, hace tres años, como un hobby que se transformó en un proyecto lleno de amor y creatividad.">Un sueño tejido con arte y pasión. Lúa nació en Cali, Colombia, hace tres años, como un hobby que se transformó en un proyecto lleno de amor y creatividad.</p>
+      <p data-text="Desde pequeña, el arte ha sido parte de mi vida. La pintura y el vitral despertaron en mí la pasión por crear y transformar materiales en piezas únicas. Hoy encuentro en el tejido a mano una nueva forma de expresar esa sensibilidad artística.">Desde pequeña, el arte ha sido parte de mi vida. La pintura y el vitral despertaron en mí la pasión por crear y transformar materiales en piezas únicas. Hoy encuentro en el tejido a mano una nueva forma de expresar esa sensibilidad artística.</p>
+      <p data-text="Soy madre, mujer creativa y apasionada por los detalles. Cada bolso de Lúa nace de la dedicación, la inspiración y el cariño por lo artesanal.">Soy madre, mujer creativa y apasionada por los detalles. Cada bolso de Lúa nace de la dedicación, la inspiración y el cariño por lo artesanal.</p>
+      <p data-text="Su nombre, que significa Luna en gallego, es un homenaje a mis abuelos maternos y a mis raíces familiares. Una conexión con Galicia que hoy se une a mi identidad colombiana.">Su nombre, que significa Luna en gallego, es un homenaje a mis abuelos maternos y a mis raíces familiares. Una conexión con Galicia que hoy se une a mi identidad colombiana.</p>
+      <p data-text="Lúa es mi historia convertida en arte, tejida puntada a puntada.">Lúa es mi historia convertida en arte, tejida puntada a puntada.</p>
     </div>
 
     <div id="signatureBlock" style="margin-top:6rem;display:flex;flex-direction:column;align-items:center;">
@@ -1066,7 +1095,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     <h2 class="section-title" style="margin-bottom:2rem;">Hablemos de tu <span class="italic">pieza</span></h2>
     <p style="color:#555555;margin-bottom:2.5rem;font-weight:300;">Cada bolso se teje bajo pedido. Escríbenos para conocer tiempos, colores y detalles.</p>
     <div style="display:flex;flex-direction:column;gap:1rem;font-family:'Cormorant Garamond',serif;font-size:1.25rem;">
-      <a href="https://wa.me/573168331986" target="_blank" class="contact-link" aria-label="Contactar por WhatsApp al número +57 316 833 1986">📱 +57 316 833 1986</a>
+      <a href="https://wa.me/573168331986" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="Contactar por WhatsApp al número +57 316 833 1986">📱 +57 316 833 1986</a>
       <a href="mailto:marthaisagq@gmail.com" class="contact-link" aria-label="Enviar correo a marthaisagq@gmail.com">✉ marthaisagq@gmail.com</a>
       <p style="color:#555555;font-size:1rem;padding-top:1rem;">Cali, Colombia · Envíos nacionales</p>
     </div>
@@ -1155,7 +1184,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
       <h3 id="emailPopupTitle" style="font-family:'Cormorant Garamond',serif;font-size:2.25rem;color:#0A0A0A;margin-bottom:0.75rem;">Bienvenida al Atelier</h3>
       <div class="hairline" style="margin-bottom:1rem;"></div>
       <p style="font-size:0.875rem;color:#555555;font-weight:300;line-height:1.6;">
-        Únete a nuestro círculo y recibe un <strong style="color:#0A0A0A;">10% de descuento</strong> en tu primera pieza, además de acceso anticipado a nuevas colecciones.
+        Únete a nuestro círculo y recibe <strong style="color:#0A0A0A;">acceso anticipado</strong> a nuevas colecciones y piezas únicas tejidas a mano.
       </p>
     </div>
 
@@ -1167,13 +1196,13 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         <input type="email" id="popupEmail" placeholder="Tu correo electrónico" required class="popup-input" aria-label="Tu correo electrónico">
       </div>
       
-      <!-- 🍯 HONEYPOT: Campo invisible para atrapar bots -->
+      <!-- HONEYPOT: Campo invisible para atrapar bots -->
       <div style="position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden;" aria-hidden="true">
         <label for="website">Website</label>
         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
       </div>
 
-      <!-- 🧮 MATH CAPTCHA: Pregunta de seguridad simple -->
+      <!-- MATH CAPTCHA: Pregunta de seguridad simple -->
       <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
         <label for="mathAnswer" style="font-size: 0.9rem; color: #555555;">Seguridad: ¿Cuánto es 3 + 4?</label>
         <input type="number" id="mathAnswer" required class="popup-input" style="width: 80px; padding: 10px;" aria-label="Respuesta de seguridad">
@@ -1190,7 +1219,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     <div id="emailPopupSuccess" class="hidden" style="text-align:center;padding:1.5rem 0;">
       <div style="font-size:2.25rem;margin-bottom:0.75rem;">✨</div>
       <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#0A0A0A;margin-bottom:0.5rem;">¡Bienvenida al círculo!</h4>
-      <p style="font-size:0.875rem;color:#555555;">Revisa tu correo. Tu código de descuento está en camino.</p>
+      <p style="font-size:0.875rem;color:#555555;">Pronto te enviaremos nuestras novedades y nuevas colecciones del Atelier.</p>
     </div>
   </div>
 </div>
@@ -1363,7 +1392,7 @@ const PRODUCTS = [
 ];
 const fmt = n => '$' + n.toLocaleString('es-CO');
 
-/* ============ 6. RENDER CATÁLOGO CON BOTÓN COMPARTIR ============ */
+/* ============ 6. RENDER CATÁLOGO CON ENLACE SEO /p/{code} Y COMPARTIR ============ */
 document.getElementById('catalogGrid').innerHTML = PRODUCTS.map((p, i) => `
   <div class="product-card reveal" style="transition-delay:${(i%3)*0.08}s">
     <div class="product-image-wrapper" onclick="openLightbox('/images/products/${p.code}-01.jpg')">
@@ -1387,7 +1416,7 @@ document.getElementById('catalogGrid').innerHTML = PRODUCTS.map((p, i) => `
       </div>
     </div>
     <div class="text-center">
-      <h3 class="product-name">${p.name}</h3>
+      <h3 class="product-name"><a href="/p/${p.code}">${p.name}</a></h3>
       <p class="product-desc">${p.desc}</p>
       <p class="product-colors">${p.colors}</p>
       <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1rem;">
@@ -1405,20 +1434,17 @@ function shareProduct(code, name, desc, price) {
   const toast = document.getElementById('shareToast');
   const toastMessage = document.getElementById('toastMessage');
   
-  // Intentar Web Share API (móviles nativos)
   if (navigator.share) {
     navigator.share({
       title: `${name} - Lúa Design`,
       text: shareText,
       url: shareUrl
     }).catch(err => {
-      // Si el usuario cancela, no hacer nada
       if (err.name !== 'AbortError') {
         fallbackCopy(shareUrl, toast, toastMessage);
       }
     });
   } else {
-    // Fallback: copiar al portapapeles
     fallbackCopy(shareUrl, toast, toastMessage);
   }
 }
@@ -1429,7 +1455,6 @@ function fallbackCopy(url, toast, toastMessage) {
     toast.classList.add('show');
     setTimeout(() => toast.classList.remove('show'), 2500);
   }).catch(() => {
-    // Fallback final: prompt
     const input = document.createElement('input');
     input.value = url;
     document.body.appendChild(input);
@@ -1493,7 +1518,20 @@ document.getElementById('closePay').addEventListener('click', ()=>payModal.class
 payModal.addEventListener('click', e=>{ if(e.target===payModal) payModal.classList.remove('open'); });
 document.getElementById('payForm').addEventListener('submit', async e=>{ e.preventDefault(); const btn=e.target.querySelector('button[type=submit]'); btn.textContent='Procesando...'; btn.disabled=true;
   await new Promise(r=>setTimeout(r,1800));
-  try{ await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':'lua_design_super_secret_key_2026_change_in_prod'},body:JSON.stringify({nombre:'Compra web',email:'cliente@lua.com',telefono:'000',mensaje:'Compra: '+cart.map(i=>{const p=PRODUCTS.find(x=>x.code===i.code);return p?p.name+' x'+i.qty:'';}).filter(Boolean).join(', ')})}); }catch(err){}
+  try{
+    await fetch('/api/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        nombre: 'Compra web',
+        email: 'cliente@lua.com',
+        telefono: '0000000',
+        mensaje: 'Compra: ' + cart.map(i=>{const p=PRODUCTS.find(x=>x.code===i.code);return p?p.name+' x'+i.qty:'';}).filter(Boolean).join(', '),
+        honeypot: '',
+        math_answer: '7'
+      })
+    });
+  } catch(err){}
   cart=[]; saveCart(); closeCart(); document.getElementById('payForm').classList.add('hidden'); document.getElementById('paySuccess').classList.remove('hidden'); btn.textContent='Pagar Ahora'; btn.disabled=false; });
 
 /* ============ 11. CARRUSELES ============ */
@@ -1516,7 +1554,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileMenu = document.getElementById('mobileMenu');
 
   if (mobileBtn && mobileMenu) {
-    console.log('✅ Menú móvil inicializado');
     mobileBtn.addEventListener('click', () => {
       const isOpen = mobileMenu.classList.toggle('open');
       mobileBtn.classList.toggle('active');
@@ -1561,14 +1598,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.clientY <= 0 && e.relatedTarget === null) openPopup();
   });
   
-  window.addEventListener('beforeunload', (e) => {
-    if (!localStorage.getItem(STORAGE_KEY) && !popupShown) {
-      openPopup();
-      e.preventDefault();
-      e.returnValue = '¿Segura que quieres irte? Tienes un 10% de descuento esperándote.';
-    }
-  });
-  
   let lastScrollY = 0, scrollUpCount = 0;
   window.addEventListener('scroll', () => {
     const currentScrollY = window.scrollY;
@@ -1588,7 +1617,6 @@ document.addEventListener('DOMContentLoaded', () => {
       
       const honeypot = document.getElementById('website').value;
       if (honeypot) {
-        console.log('🤖 Bot detectado por Honeypot');
         return;
       }
       
@@ -1606,14 +1634,9 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Enviando...';
       
-      console.log('✨ Nuevo suscriptor:', { name, email });
-      
       fetch('/api/subscribe', {
         method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
-          'X-API-Key': 'lua_design_super_secret_key_2026_change_in_prod'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
           nombre: name, 
           email: email,
@@ -1635,8 +1658,7 @@ document.addEventListener('DOMContentLoaded', () => {
           submitBtn.textContent = 'Unirme al Atelier';
         }
       })
-      .catch(err => {
-        console.log('Error:', err);
+      .catch(() => {
         alert('Error de conexión. Intenta de nuevo.');
         submitBtn.disabled = false;
         submitBtn.textContent = 'Unirme al Atelier';
@@ -1647,7 +1669,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ============ 14. INIT ============ */
 renderCart();
-console.log('✅ Lúa Design cargado correctamente — Con botón de compartir');
 </script>
 </body>
 </html>

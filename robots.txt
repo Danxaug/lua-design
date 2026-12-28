@@ -9,8 +9,25 @@ Disallow: /logs/
 Disallow: /venv/
 Disallow: /*.json$
 
-# Sitemap
-Sitemap: https://www.luadesign.co/sitemap.xml
+# Crawlers de IA (GEO - Generative Engine Optimization)
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
 
-# Rate limiting para bots (10 segundos entre peticiones)
-Crawl-delay: 10
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+
+# Mapa del sitio oficial
+Sitemap: https://www.luadesign.co/sitemap.xml

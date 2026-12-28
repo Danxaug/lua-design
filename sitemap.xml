@@ -2,32 +2,86 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.luadesign.co/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.luadesign.co/#coleccion</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://www.luadesign.co/p/bucket-elara-trapillo-rosa</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.luadesign.co/#mujeres</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://www.luadesign.co/p/hobo-freya-cordon-beige</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.luadesign.co/p/bucket-selene-lurex-lavanda</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.luadesign.co/p/bandolera-cassia-cordon-beige</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.luadesign.co/#historia</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://www.luadesign.co/p/bucket-gaia-trapillo-oliva</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.luadesign.co/#contacto</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://www.luadesign.co/p/hobo-aurora-cintas-vino</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.luadesign.co/p/hobo-terra-trapillo-camel</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.luadesign.co/p/medialuna-luna-trapillo-blanco</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.luadesign.co/p/mini-flora-trapillo-degradado</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.luadesign.co/p/bucket-vega-cordon-negro</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.luadesign.co/p/hobo-nova-cintas-crema</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.luadesign.co/p/mini-bucket-sol-lurex-dorado</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.luadesign.co/p/mini-nyx-lurex-bronce</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
