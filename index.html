@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.luadesign.co/">
 <meta property="og:title" content="Lúa Design | Atelier de Bolsos Tejidos a Mano">
-<meta property="og:description" content="Piezas únicas de alta costura tejidas a mano en Cali, Colombia. Descubre la colección 2026.">
+<meta property="og:description" content="Piezas únicas de alta costura tejidas a mano en Cali, Colombia. Descubre la colección 2027.">
 <meta property="og:image" content="https://www.luadesign.co/images/logo/lua-logo-dark.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -113,7 +113,8 @@
     {"@type": "ListItem", "position": 2, "name": "Colección", "item": "https://www.luadesign.co/#coleccion"},
     {"@type": "ListItem", "position": 3, "name": "Mujeres Lúa", "item": "https://www.luadesign.co/#mujeres"},
     {"@type": "ListItem", "position": 4, "name": "Atelier", "item": "https://www.luadesign.co/#historia"},
-    {"@type": "ListItem", "position": 5, "name": "Contacto", "item": "https://www.luadesign.co/#contacto"}
+    {"@type": "ListItem", "position": 5, "name": "Materiales", "item": "https://www.luadesign.co/#materiales"},
+    {"@type": "ListItem", "position": 6, "name": "Contacto", "item": "https://www.luadesign.co/#contacto"}
   ]
 }
 </script>
@@ -165,9 +166,9 @@
 /* ============ RESET Y BASE ============ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-body { 
-  background: #FFFFFF; 
-  color: #0A0A0A; 
+body {
+  background: #FFFFFF;
+  color: #0A0A0A;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
   line-height: 1.5;
@@ -524,6 +525,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       <a href="#coleccion">Colección</a>
       <a href="#mujeres">Mujeres Lúa</a>
       <a href="#historia">Atelier</a>
+      <a href="#materiales">Materiales</a>
       <a href="#contacto">Contacto</a>
     </div>
     <div class="nav-actions">
@@ -542,6 +544,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   <a href="#coleccion">Colección</a>
   <a href="#mujeres">Mujeres Lúa</a>
   <a href="#historia">Atelier</a>
+  <a href="#materiales">Materiales</a>
   <a href="#contacto">Contacto</a>
 </div>
 
@@ -604,7 +607,45 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   </div>
 </section>
 
-<section id="contacto" class="section-bg-white" style="padding:6rem 0;">
+<section id="materiales" class="section-bg-white" style="padding:5.5rem 0;border-top:1px solid #E8E5DF;">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3rem;">
+      <p class="hero-subtitle" style="margin-bottom:1rem;">Guía del Atelier</p>
+      <h2 class="section-title" style="margin-bottom:1rem;">Materiales y <span class="italic">cuidado</span></h2>
+      <p style="color:#555555;max-width:40rem;margin:0 auto;font-weight:300;">
+        Cada fibra define el peso, la caída y el brillo de la pieza. Así elegimos y conservamos nuestros tejidos en Cali.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;">
+      <article style="background:#FAFAF7;padding:2rem;border:1px solid #E8E5DF;">
+        <p style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#B8935A;margin-bottom:0.5rem;">Estructura</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;margin-bottom:0.75rem;">Trapillo y cintas</h3>
+        <p style="font-size:0.875rem;color:#555555;font-weight:300;">
+          Aportan cuerpo y volumen en modelos bucket y hobo como Élara, Gaia o Nova, manteniendo la silueta sin rigidez excesiva.
+        </p>
+      </article>
+
+      <article style="background:#FAFAF7;padding:2rem;border:1px solid #E8E5DF;">
+        <p style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#B8935A;margin-bottom:0.5rem;">Textura</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;margin-bottom:0.75rem;">Cordón y macramé</h3>
+        <p style="font-size:0.875rem;color:#555555;font-weight:300;">
+          Ideales para uso diario y movimiento con flecos (Cassia, Vega, Freya), con alta resistencia al roce y nudos artesanales.
+        </p>
+      </article>
+
+      <article style="background:#FAFAF7;padding:2rem;border:1px solid #E8E5DF;">
+        <p style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#B8935A;margin-bottom:0.5rem;">Luminosidad</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;margin-bottom:0.75rem;">Lurex y cuidado</h3>
+        <p style="font-size:0.875rem;color:#555555;font-weight:300;">
+          Selene, Sol y Nyx incorporan reflejos para noche. Límpialos con paño húmedo y jabón neutro; seca siempre a la sombra en plano.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="section-bg-ivory" style="padding:6rem 0;border-top:1px solid #E8E5DF;">
   <div class="container-small text-center">
     <p class="hero-subtitle" style="margin-bottom:1rem;">Contacto</p>
     <h2 class="section-title" style="margin-bottom:2rem;">Hablemos de tu <span class="italic">pieza</span></h2>
@@ -626,6 +667,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       <a href="#coleccion">Colección</a>
       <a href="#mujeres">Mujeres Lúa</a>
       <a href="#historia">Atelier</a>
+      <a href="#materiales">Materiales</a>
       <a href="#contacto">Contacto</a>
       <a href="https://www.instagram.com/lua.design.col/" target="_blank" rel="noopener noreferrer">Instagram</a>
     </div>
