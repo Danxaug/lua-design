@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lúa Design | Atelier de Bolsos Tejidos a Mano en Cali, Colombia</title>
-<meta name="description" content="Atelier Lúa. Bolsos de alta costura tejidos a mano en Cali, Colombia. Piezas únicas de lujo con identidad propia. Envíos nacionales.">
-<meta name="keywords" content="bolsos tejidos a mano, alta costura, Cali Colombia, Lúa Design, bolsos de lujo, artesanía colombiana, crochet, trapillo">
+<meta name="description" content="Atelier Lúa. Bolsos de alta costura tejidos a mano en Cali, Colombia. Piezas únicas de lujo con identidad propia. Envíos gratis desde $350.000 COP.">
+<meta name="keywords" content="bolsos tejidos a mano, alta costura, Cali Colombia, Lúa Design, Antía Shine, trapillo metalizado, crochet, trapillo">
 <meta name="author" content="Martha García - Lúa Design">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.luadesign.co/">
@@ -130,7 +130,7 @@
       "name": "¿De qué materiales están hechos los bolsos de Lúa Design?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cada bolso se teje 100% a mano en Cali, Colombia, utilizando trapillo premium, cordón trenzado de alta densidad, cintas aterciopeladas, macramé y lurex de alta reflexión, según el diseño de cada referencia."
+        "text": "Cada bolso se teje 100% a mano en Cali, Colombia, utilizando trapillo metalizado, trapillo premium, cordón trenzado de alta densidad, cintas aterciopeladas, macramé y lurex de alta reflexión, según el diseño de cada referencia."
       }
     },
     {
@@ -143,10 +143,10 @@
     },
     {
       "@type": "Question",
-      "name": "¿Hacen envíos en Cali y toda Colombia?",
+      "name": "¿Hacen envíos en Cali, toda Colombia e internacionalmente?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí. Despachamos domicilios en Cali y envíos nacionales a toda Colombia. Cada pieza se elabora bajo pedido o con stock limitado; puedes confirmar tiempos de entrega por WhatsApp al +57 316 833 1986."
+        "text": "Sí. Despachamos domicilios en Cali y envíos gratis desde $350.000 COP a toda Colombia, además de envíos especiales a Estados Unidos y Panamá."
       }
     },
     {
@@ -163,23 +163,15 @@
 
 <link rel="stylesheet" href="/css/styles.css">
 <style>
-/* ============ RESET Y BASE ============ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-body {
-  background: #FFFFFF;
-  color: #0A0A0A;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  overflow-x: hidden;
-  line-height: 1.5;
-}
+body { background: #FFFFFF; color: #0A0A0A; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; overflow-x: hidden; line-height: 1.5; }
 body.modal-open { overflow: hidden; }
 img { max-width: 100%; height: auto; display: block; }
 a { text-decoration: none; color: inherit; }
 button, select { font-family: inherit; cursor: pointer; border: none; background: none; }
 input { font-family: inherit; }
 
-/* ============ TIPOGRAFÍA & LAYOUT ============ */
 .italic { font-style: italic; }
 .container { max-width: 80rem; margin-left: auto; margin-right: auto; padding-left: 1.5rem; padding-right: 1.5rem; }
 .container-narrow { max-width: 56rem; margin-left: auto; margin-right: auto; padding-left: 1.5rem; padding-right: 1.5rem; }
@@ -187,31 +179,16 @@ input { font-family: inherit; }
 .text-center { text-align: center; }
 .relative { position: relative; }
 
-/* ============ SKIP LINK ============ */
-.skip-link {
-  position: fixed; top: -100px; left: 16px; background: #B8935A; color: #FFFFFF;
-  padding: 12px 24px; border-radius: 4px; font-size: 0.9rem; font-weight: 600; z-index: 9999;
-  transition: top 0.2s ease;
-}
+.skip-link { position: fixed; top: -100px; left: 16px; background: #B8935A; color: #FFFFFF; padding: 12px 24px; border-radius: 4px; font-size: 0.9rem; font-weight: 600; z-index: 9999; transition: top 0.2s ease; }
 .skip-link:focus { top: 16px; outline: 3px solid #0A0A0A; outline-offset: 2px; }
 
-/* ============ LOADER ============ */
-#loader {
-  position: fixed; inset: 0; z-index: 400; background: #FFFFFF;
-  display: flex; align-items: center; justify-content: center;
-  transition: opacity 0.8s ease, visibility 0.8s;
-}
+#loader { position: fixed; inset: 0; z-index: 400; background: #FFFFFF; display: flex; align-items: center; justify-content: center; transition: opacity 0.8s ease, visibility 0.8s; }
 #loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
 @keyframes breathe { 0%,100%{opacity:0.6} 50%{opacity:1} }
 .loader-logo { animation: breathe 2s ease-in-out infinite; }
 .logo { background: transparent; }
 
-/* ============ NAVBAR ============ */
-.nav-glass {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-  background: rgba(255,255,255,0.92); backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(10,10,10,0.06);
-}
+.nav-glass { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(10,10,10,0.06); }
 .nav-inner { max-width: 80rem; margin: 0 auto; padding: 0 1.5rem; height: 5rem; display: flex; align-items: center; justify-content: space-between; }
 .nav-logo-link { display: flex; align-items: center; gap: 1rem; }
 .nav-logo-link img { height: 4rem; }
@@ -223,64 +200,61 @@ input { font-family: inherit; }
 .cart-button { position: relative; display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: #0A0A0A; padding: 0; }
 .cart-button:hover { color: #B8935A; }
 .cart-button-text { display: none; }
-.cart-count {
-  position: absolute; top: -0.5rem; right: -0.75rem; background: #0A0A0A; color: #FFFFFF;
-  font-size: 10px; width: 1.25rem; height: 1.25rem; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; font-weight: 600; line-height: 1;
-}
+.cart-count { position: absolute; top: -0.5rem; right: -0.75rem; background: #0A0A0A; color: #FFFFFF; font-size: 10px; width: 1.25rem; height: 1.25rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; line-height: 1; }
 @media (min-width: 640px) { .cart-button-text { display: inline; } }
 @media (min-width: 768px) { .nav-desktop { display: flex; } }
 
-/* ============ FILTROS DE COLECCIÓN ============ */
 .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-bottom: 3rem; }
-.filter-btn {
-  padding: 0.55rem 1.35rem; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
-  border: 1px solid #DCD7CE; color: #555555; background: #FFFFFF; transition: all 0.25s ease;
-}
+.filter-btn { padding: 0.55rem 1.35rem; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; border: 1px solid #DCD7CE; color: #555555; background: #FFFFFF; transition: all 0.25s ease; }
 .filter-btn:hover, .filter-btn.active { background: #0A0A0A; color: #FFFFFF; border-color: #0A0A0A; }
 
-/* ============ CARRUSEL 3D ============ */
 .c3d { position: relative; width: 100%; overflow: hidden; cursor: grab; user-select: none; outline: none !important; -webkit-tap-highlight-color: transparent; }
 .c3d:active { cursor: grabbing; }
 .c3d .ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
 .c3d .cc { position: absolute; overflow: hidden; backface-visibility: hidden; box-shadow: 0 40px 80px rgba(10,10,10,0.15); }
 .cc img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 
-/* ============ REVEAL ============ */
 .reveal { opacity: 0; transform: translateY(30px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
-/* ============ LIGHTBOX ============ */
-#lightbox {
-  position: fixed; inset: 0; z-index: 320; background: rgba(255,255,255,0.97);
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; visibility: hidden; pointer-events: none; transition: all 0.4s ease;
-}
+#lightbox { position: fixed; inset: 0; z-index: 320; background: rgba(255,255,255,0.97); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; pointer-events: none; transition: all 0.4s ease; padding: 1.5rem; }
 #lightbox.open { opacity: 1; visibility: visible; pointer-events: auto; }
-#lightbox img { max-width: 92vw; max-height: 92vh; object-fit: contain; }
-.lightbox-close { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 2.25rem; color: #0A0A0A; }
+.lightbox-box { max-width: 820px; width: 100%; background: #FFFFFF; border: 1px solid #E8E5DF; padding: 1.5rem; text-align: center; box-shadow: 0 30px 70px rgba(10,10,10,0.14); }
+.lightbox-box img { max-width: 100%; max-height: 62vh; margin: 0 auto 1rem auto; object-fit: contain; }
+.lightbox-caption { font-size: 0.88rem; color: #444444; white-space: pre-line; text-align: left; max-width: 44rem; margin: 0 auto; }
+.lightbox-close { position: fixed; top: 1.25rem; right: 1.5rem; font-size: 2.25rem; color: #0A0A0A; }
 .lightbox-close:hover { color: #B8935A; }
 
-/* ============ CARRITO ============ */
-.cart-overlay {
-  position: fixed !important; inset: 0 !important; background: rgba(10,10,10,0.45) !important;
-  z-index: 270 !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
-  transition: opacity 0.3s ease, visibility 0.3s ease !important;
+/* Carrusel de tarjeta (sin flechas) */
+.card-carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; height: 380px; }
+.card-carousel::-webkit-scrollbar { display: none; }
+.card-slide { flex: 0 0 100%; scroll-snap-align: start; height: 380px; position: relative; }
+.card-slide img { width: 100%; height: 380px; object-fit: cover; }
+.card-dots { position: absolute; bottom: 0.75rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.35rem; z-index: 6; background: rgba(255,255,255,0.88); padding: 0.3rem 0.65rem; border-radius: 999px; }
+.card-dot { width: 6px; height: 6px; border-radius: 50%; background: #BDB6AA; }
+.card-dot.active { width: 16px; border-radius: 999px; background: #B8935A; }
+
+/* CTA dorado con destello de izquierda a derecha */
+.lua-gold-shine {
+  display: inline-block; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.15rem; letter-spacing: 0.06em;
+  color: #5C4014; padding: 0.35rem 0.9rem; border-radius: 999px; border: 1px solid #D4AF6A;
+  background: linear-gradient(110deg, #FBF6EC 0%, #F3E4C2 38%, #FFFDF8 50%, #E8CFA0 62%, #FBF6EC 100%);
+  background-size: 240% 100%;
+  animation: luaGoldSweep 3.4s ease-in-out infinite;
 }
+@keyframes luaGoldSweep {
+  0% { background-position: 100% 50%; }
+  55% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.cart-overlay { position: fixed !important; inset: 0 !important; background: rgba(10,10,10,0.45) !important; z-index: 270 !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transition: opacity 0.3s ease, visibility 0.3s ease !important; }
 .cart-overlay.open { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
-#cartPanel {
-  position: fixed !important; top: 0 !important; right: -440px !important; width: 420px !important;
-  max-width: 100vw !important; height: 100vh !important; z-index: 280 !important;
-  background: #FFFFFF !important; border-left: 1px solid #E8E5DF !important;
-  transition: right 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  display: flex !important; flex-direction: column !important;
-  box-shadow: -20px 0 50px rgba(10,10,10,0.12) !important;
-}
+#cartPanel { position: fixed !important; top: 0 !important; right: -440px !important; width: 420px !important; max-width: 100vw !important; height: 100vh !important; z-index: 280 !important; background: #FFFFFF !important; border-left: 1px solid #E8E5DF !important; transition: right 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important; display: flex !important; flex-direction: column !important; box-shadow: -20px 0 50px rgba(10,10,10,0.12) !important; }
 #cartPanel.open { right: 0 !important; }
 .cart-header { padding: 1.5rem; border-bottom: 1px solid #E8E5DF; display: flex; align-items: center; justify-content: space-between; }
 .cart-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #0A0A0A; }
 .cart-close { font-size: 1.5rem; color: #0A0A0A; }
-.cart-close:hover { color: #B8935A; }
 .shipping-bar-wrap { padding: 0.9rem 1.5rem; background: #FAFAF7; border-bottom: 1px solid #E8E5DF; }
 .shipping-bar-text { font-size: 0.72rem; letter-spacing: 0.08em; color: #555555; margin-bottom: 0.45rem; text-align: center; }
 .shipping-bar-track { width: 100%; height: 4px; background: #E8E5DF; overflow: hidden; }
@@ -299,21 +273,11 @@ input { font-family: inherit; }
 .cart-item-price { font-size: 0.75rem; color: #555555; margin-bottom: 0.5rem; }
 .cart-item-controls { display: flex; align-items: center; gap: 0.75rem; }
 .cart-item-btn { width: 1.5rem; height: 1.5rem; border: 1px solid #E8E5DF; display: flex; align-items: center; justify-content: center; }
-.cart-item-btn:hover { border-color: #B8935A; }
 .cart-item-remove { color: #555555; font-size: 1.25rem; }
-.cart-item-remove:hover { color: #0A0A0A; }
 
-/* ============ MODAL CIERRE DE PEDIDO & PAGOS ============ */
-#payModal {
-  position: fixed; inset: 0; z-index: 310; background: rgba(10,10,10,0.55);
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; visibility: hidden; pointer-events: none; transition: all 0.35s ease;
-}
+#payModal { position: fixed; inset: 0; z-index: 310; background: rgba(10,10,10,0.55); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; pointer-events: none; transition: all 0.35s ease; }
 #payModal.open { opacity: 1; visibility: visible; pointer-events: auto; }
-.pay-modal-content {
-  background: #FFFFFF; border-radius: 0.125rem; max-width: 30rem; width: 100%;
-  max-height: 92vh; overflow-y: auto; margin: 0 1rem; padding: 2rem; position: relative;
-}
+.pay-modal-content { background: #FFFFFF; border-radius: 0.125rem; max-width: 30rem; width: 100%; max-height: 92vh; overflow-y: auto; margin: 0 1rem; padding: 2rem; position: relative; }
 .modal-brand-logo { height: 3.5rem; width: auto; margin: 0 auto 0.75rem auto; object-fit: contain; }
 .pay-success-logo { height: 4.5rem; width: auto; margin: 0 auto 1rem auto; object-fit: contain; }
 .pay-close { position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; color: #0A0A0A; }
@@ -321,72 +285,39 @@ input { font-family: inherit; }
 .pay-title { font-family: 'Cormorant Garamond', serif; font-size: 1.875rem; color: #0A0A0A; margin-bottom: 1.25rem; }
 .pay-summary { margin-bottom: 1.25rem; padding: 1rem; background: #FAFAF7; }
 .payment-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 1rem; }
-.payment-option {
-  border: 1px solid #DCD7CE; padding: 0.65rem 0.45rem; text-align: center;
-  font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: #555555;
-  transition: all 0.2s ease;
-}
+.payment-option { border: 1px solid #DCD7CE; padding: 0.65rem 0.45rem; text-align: center; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: #555555; }
 .payment-option.active { border-color: #0A0A0A; background: #0A0A0A; color: #FFFFFF; font-weight: 600; }
-.payment-helper {
-  font-size: 0.78rem; color: #555555; background: #FAFAF7; border-left: 2px solid #B8935A;
-  padding: 0.65rem 0.85rem; margin-bottom: 0.85rem; line-height: 1.45;
-}
+.payment-helper { font-size: 0.78rem; color: #555555; background: #FAFAF7; border-left: 2px solid #B8935A; padding: 0.65rem 0.85rem; margin-bottom: 0.85rem; line-height: 1.45; }
 .pay-form { display: flex; flex-direction: column; gap: 0.9rem; }
 .pay-field { margin-bottom: 0.25rem; }
 .pay-label { display: block; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #555555; margin-bottom: 0.2rem; }
 .pay-input { width: 100%; border: none; border-bottom: 1px solid #E8E5DF; background: transparent; padding: 0.65rem 0; font-size: 0.98rem; outline: none; }
-.pay-input:focus { border-bottom-color: #B8935A; }
 .pay-security { font-size: 10px; color: #555555; text-align: center; margin-top: 0.65rem; }
 .pay-success { text-align: center; padding: 1.75rem 0; }
 .pay-success-title { font-family: 'Cormorant Garamond', serif; font-size: 1.875rem; color: #0A0A0A; margin-bottom: 0.5rem; }
 .pay-success-text { color: #555555; }
 
-/* ============ BOTONES & TARJETAS ============ */
-.btn-gold {
-  background: #0A0A0A; color: #FFFFFF; transition: all 0.35s ease;
-  border: 1px solid #0A0A0A; font-weight: 600;
-  font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
-  padding: 1rem 2rem; width: 100%; text-align: center;
-}
+.btn-gold { background: #0A0A0A; color: #FFFFFF; transition: all 0.35s ease; border: 1px solid #0A0A0A; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; padding: 1rem 2rem; width: 100%; text-align: center; }
 .btn-gold:hover { background: #B8935A; border-color: #B8935A; }
 .product-card { transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
 .product-card:hover { transform: translateY(-4px); }
 .product-card img { transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
-.product-card:hover img { transform: scale(1.04); }
 .catalog-grid { display: grid; grid-template-columns: 1fr; column-gap: 2rem; row-gap: 4rem; }
 @media (min-width: 640px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-.variant-select {
-  width: 100%; max-width: 17rem; margin: 0 auto 0.65rem auto; display: block;
-  padding: 0.5rem 0.75rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
-  color: #0A0A0A; background: #FFFFFF; border: 1px solid #DCD7CE; outline: none;
-}
-.variant-select:focus { border-color: #B8935A; }
+.variant-select { width: 100%; max-width: 17rem; margin: 0 auto 0.65rem auto; display: block; padding: 0.5rem 0.75rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #0A0A0A; background: #FFFFFF; border: 1px solid #DCD7CE; outline: none; }
 .stock-note { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: #8A6A3B; margin-bottom: 0.45rem; }
 
-.share-btn {
-  position: absolute; top: 0.75rem; right: 0.75rem; width: 40px; height: 40px; border-radius: 50%;
-  background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border: 1px solid rgba(10,10,10,0.08);
-  display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.9);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 10;
-}
-.share-btn:hover { background: #B8935A; transform: scale(1.05); }
-.share-btn:hover svg { stroke: #FFFFFF; }
+.share-btn { position: absolute; top: 0.75rem; right: 0.75rem; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border: 1px solid rgba(10,10,10,0.08); display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.9); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 10; }
 .share-btn svg { width: 18px; height: 18px; stroke: #0A0A0A; stroke-width: 2; fill: none; }
 @media (max-width: 768px) { .share-btn { opacity: 1; transform: scale(1); } }
 @media (min-width: 769px) { .product-image-wrapper:hover .share-btn { opacity: 1; transform: scale(1); } }
 
-.toast {
-  position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
-  background: #0A0A0A; color: #FFFFFF; padding: 14px 24px; border-radius: 50px;
-  font-size: 0.875rem; font-weight: 500; opacity: 0; visibility: hidden; pointer-events: none;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1000; display: flex; align-items: center; gap: 8px;
-}
+.toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px); background: #0A0A0A; color: #FFFFFF; padding: 14px 24px; border-radius: 50px; font-size: 0.875rem; font-weight: 500; opacity: 0; visibility: hidden; pointer-events: none; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1000; display: flex; align-items: center; gap: 8px; }
 .toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 .toast-icon { color: #B8935A; }
 
-/* ============ HAIRLINE, TYPEWRITER & FIRMA ============ */
 .hairline { width: 40px; height: 1px; background: #B8935A; margin-left: auto; margin-right: auto; }
 .typewriter-text { font-family: 'Special Elite', monospace; color: #0A0A0A; font-size: 1.4rem; line-height: 2; text-align: left; }
 .typewriter-text p { margin-bottom: 2em; min-height: 3em; color: rgba(10,10,10,0.25); }
@@ -394,11 +325,7 @@ input { font-family: inherit; }
 .typewriter-cursor { display: inline-block; width: 2px; height: 1.2em; background: #B8935A; margin-left: 3px; vertical-align: text-bottom; animation: blink 0.8s infinite; }
 @keyframes blink { 0%,50%{opacity:1} 51%,100%{opacity:0} }
 .ink-seal { opacity: 0; transform: scale(0.5) rotate(-15deg); transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.signature-write {
-  font-family: 'Great Vibes', cursive; font-size: 4.5rem; color: #0A0A0A; display: inline-block; line-height: 1.2; padding: 0 0.2em;
-  -webkit-mask-image: linear-gradient(to right, black 50%, transparent 51%); -webkit-mask-size: 201% 100%; -webkit-mask-position: 100% 0;
-  mask-image: linear-gradient(to right, black 50%, transparent 51%); mask-size: 201% 100%; mask-position: 100% 0;
-}
+.signature-write { font-family: 'Great Vibes', cursive; font-size: 4.5rem; color: #0A0A0A; display: inline-block; line-height: 1.2; padding: 0 0.2em; -webkit-mask-image: linear-gradient(to right, black 50%, transparent 51%); -webkit-mask-size: 201% 100%; -webkit-mask-position: 100% 0; mask-image: linear-gradient(to right, black 50%, transparent 51%); mask-size: 201% 100%; mask-position: 100% 0; }
 #signatureBlock.sign-active .ink-seal { opacity: 1; transform: scale(1) rotate(0deg); }
 #signatureBlock.sign-active .signature-write { animation: writeSignature 2.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s forwards; }
 #signatureBlock.sign-active .sig-role { opacity: 1; transform: translateY(0); transition-delay: 3.4s; }
@@ -406,62 +333,32 @@ input { font-family: inherit; }
 @keyframes writeSignature { to { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
 .sig-role, .sig-place { opacity: 0; transform: translateY(10px); transition: all 0.8s ease; }
 
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #B8935A !important; outline-offset: 3px; border-radius: 2px; }
-#cartItems::-webkit-scrollbar { width: 3px; }
-#cartItems::-webkit-scrollbar-thumb { background: #B8935A; }
-
-/* ============ WHATSAPP FLOTANTE ============ */
 .whatsapp-float { position: fixed; bottom: 24px; right: 24px; z-index: 140; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
-.whatsapp-tooltip {
-  background: #FFFFFF; color: #0A0A0A; padding: 12px 16px; border-radius: 12px; font-family: 'Cormorant Garamond', serif; font-size: 0.95rem;
-  box-shadow: 0 10px 40px rgba(10,10,10,0.12); border: 1px solid #E8E5DF; max-width: 220px; opacity: 0; transform: translateY(10px) scale(0.95);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; position: relative;
-}
+.whatsapp-tooltip { background: #FFFFFF; color: #0A0A0A; padding: 12px 16px; border-radius: 12px; font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; box-shadow: 0 10px 40px rgba(10,10,10,0.12); border: 1px solid #E8E5DF; max-width: 240px; opacity: 0; transform: translateY(10px) scale(0.95); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; position: relative; }
 .whatsapp-float:hover .whatsapp-tooltip { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-.whatsapp-btn {
-  position: relative; width: 60px; height: 60px; border-radius: 50%; background: #B8935A; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 8px 24px rgba(184,147,90,0.35); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.whatsapp-btn:hover { transform: scale(1.08); }
+.whatsapp-btn { position: relative; width: 60px; height: 60px; border-radius: 50%; background: #B8935A; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(184,147,90,0.35); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
 .whatsapp-btn svg { width: 32px; height: 32px; fill: #FFFFFF; }
 .whatsapp-badge { position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; background: #22C55E; border: 2px solid #FFFFFF; border-radius: 50%; }
 
-/* ============ MENÚ MÓVIL & POPUP ============ */
 .mobile-menu-btn { display: none; flex-direction: column; align-items: center; justify-content: center; width: 40px; height: 40px; }
 @media (max-width: 768px) { .mobile-menu-btn { display: flex; } }
 .hamburger, .hamburger::before, .hamburger::after { width: 24px; height: 2px; background: #0A0A0A; position: relative; transition: all 0.3s ease; display: block; }
 .hamburger::before, .hamburger::after { content: ''; position: absolute; left: 0; }
 .hamburger::before { top: -7px; }
 .hamburger::after { top: 7px; }
-.mobile-menu-btn.active .hamburger { background: transparent; }
-.mobile-menu-btn.active .hamburger::before { top: 0; transform: rotate(45deg); }
-.mobile-menu-btn.active .hamburger::after { top: 0; transform: rotate(-45deg); }
-.mobile-menu {
-  position: fixed; top: 80px; left: 0; right: 0; background: rgba(255,255,255,0.98); backdrop-filter: blur(10px);
-  border-bottom: 1px solid #E8E5DF; transform: translateY(-20px); opacity: 0; visibility: hidden; pointer-events: none;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 45; padding: 2rem 1rem;
-}
+.mobile-menu { position: fixed; top: 80px; left: 0; right: 0; background: rgba(255,255,255,0.98); backdrop-filter: blur(10px); border-bottom: 1px solid #E8E5DF; transform: translateY(-20px); opacity: 0; visibility: hidden; pointer-events: none; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 45; padding: 2rem 1rem; }
 .mobile-menu.open { transform: translateY(0); opacity: 1; visibility: visible; pointer-events: auto; }
 .mobile-menu a { display: block; padding: 1.2rem 0; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; text-align: center; color: #0A0A0A; border-bottom: 1px solid #F5F5F5; }
-.mobile-menu a:last-child { border-bottom: none; }
-.mobile-menu a:hover { color: #B8935A; }
 
-.email-popup-overlay {
-  position: fixed; inset: 0; background: rgba(10,10,10,0.6); backdrop-filter: blur(4px); z-index: 250;
-  display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; pointer-events: none;
-  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1); padding: 1rem;
-}
+.email-popup-overlay { position: fixed; inset: 0; background: rgba(10,10,10,0.6); backdrop-filter: blur(4px); z-index: 250; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; pointer-events: none; transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1); padding: 1rem; }
 .email-popup-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
 .email-popup-content { background: #FFFFFF; width: 100%; max-width: 480px; padding: 3rem 2.5rem; position: relative; }
 .email-popup-close { position: absolute; top: 16px; right: 16px; font-size: 1.8rem; color: #6B6B6B; }
-.email-popup-close:hover { color: #0A0A0A; }
 .email-popup-header { text-align: center; margin-bottom: 2rem; }
 .email-popup-logo { width: 64px; height: 64px; margin: 0 auto 1rem auto; object-fit: contain; }
 .email-popup-form { display: flex; flex-direction: column; gap: 1rem; }
 .popup-input { width: 100%; padding: 14px 0; border: none; border-bottom: 1px solid #E8E5DF; background: transparent; font-size: 0.95rem; color: #0A0A0A; outline: none; }
-.popup-input:focus { border-bottom-color: #B8935A; }
 
-/* ============ HERO, SECCIONES & FOOTER ============ */
 .hero-section { position: relative; padding-top: 5rem; background: #FAFAF7; overflow: hidden; }
 .hero-content { text-align: center; padding: 2.5rem 1.5rem; }
 .hero-subtitle { font-size: 10px; letter-spacing: 0.5em; text-transform: uppercase; color: #B8935A; margin-bottom: 1rem; }
@@ -481,18 +378,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (min-width: 768px) { .section-title { font-size: 3.75rem; } }
 
 .product-image-wrapper { overflow: hidden; margin-bottom: 1.25rem; cursor: pointer; position: relative; }
-.product-tag { position: absolute; top: 0.75rem; left: 0.75rem; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #B8935A; background: rgba(255,255,255,0.9); padding: 0.25rem 0.75rem; z-index: 5; }
-.product-image { width: 100%; height: 380px; object-fit: cover; }
+.product-tag { position: absolute; top: 0.75rem; left: 0.75rem; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #B8935A; background: rgba(255,255,255,0.9); padding: 0.25rem 0.75rem; z-index: 6; }
 .product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.875rem; color: #0A0A0A; margin-bottom: 0.25rem; }
-.product-name a:hover { color: #B8935A; }
 .product-desc { font-size: 0.75rem; color: #555555; margin-bottom: 0.65rem; font-weight: 300; }
 .product-price { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #0A0A0A; }
 .product-btn { background: #0A0A0A; color: #FFFFFF; border: 1px solid #0A0A0A; transition: all 0.35s ease; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 600; padding: 0.75rem 2rem; }
 .product-btn:hover { background: #B8935A; border-color: #B8935A; }
 
 .contact-link { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; margin-bottom: 1rem; }
-.contact-link:hover { color: #B8935A; }
-
 .footer { background: #0A0A0A; color: #FFFFFF; padding: 3rem 1.5rem; }
 .footer-inner { max-width: 80rem; margin: 0 auto; text-align: center; }
 .footer-logo { height: 8rem; margin: 0 auto 1.5rem auto; }
@@ -500,7 +393,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .footer-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
 .footer-subtitle { font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-bottom: 1.5rem; }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-bottom: 1.75rem; }
-.footer-links a:hover { color: #B8935A; }
 .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
 .hidden { display: none !important; }
 </style>
@@ -620,9 +512,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;">
       <article style="background:#FAFAF7;padding:2rem;border:1px solid #E8E5DF;">
         <p style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#B8935A;margin-bottom:0.5rem;">Estructura</p>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;margin-bottom:0.75rem;">Trapillo y cintas</h3>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;margin-bottom:0.75rem;">Trapillo metalizado y cintas</h3>
         <p style="font-size:0.875rem;color:#555555;font-weight:300;">
-          Aportan cuerpo y volumen en modelos bucket y hobo como Élara, Gaia o Nova, manteniendo la silueta sin rigidez excesiva.
+          Aportan brillo, cuerpo y volumen en modelos como ANTÍA SHINE, Gaia o Nova, manteniendo la silueta sin rigidez excesiva.
         </p>
       </article>
 
@@ -649,11 +541,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   <div class="container-small text-center">
     <p class="hero-subtitle" style="margin-bottom:1rem;">Contacto</p>
     <h2 class="section-title" style="margin-bottom:2rem;">Hablemos de tu <span class="italic">pieza</span></h2>
-    <p style="color:#555555;margin-bottom:2.5rem;font-weight:300;">Cada bolso se teje bajo pedido. Escríbenos para conocer tiempos, colores y detalles.</p>
-    <div style="display:flex;flex-direction:column;gap:1rem;font-family:'Cormorant Garamond',serif;font-size:1.25rem;">
+    <p style="color:#555555;margin-bottom:2.5rem;font-weight:300;">Cada bolso se teje bajo pedido o por lote limitado. Escríbenos para conocer tiempos, colores y detalles.</p>
+    <div style="display:flex;flex-direction:column;gap:1rem;font-family:'Cormorant Garamond',serif;font-size:1.25rem;align-items:center;">
+      <a href="https://wa.me/573168331986" target="_blank" rel="noopener noreferrer" class="lua-gold-shine">Consultar dudas directo con LÚA</a>
       <a href="https://wa.me/573168331986" target="_blank" rel="noopener noreferrer" class="contact-link">+57 316 833 1986</a>
       <a href="mailto:marthaisagq@gmail.com" class="contact-link">marthaisagq@gmail.com</a>
-      <p style="color:#555555;font-size:1rem;padding-top:1rem;">Cali, Colombia · Envíos nacionales</p>
+      <p style="color:#555555;font-size:1rem;padding-top:1rem;">Cali, Colombia · Envíos gratis desde $350.000 COP · EE. UU. y Panamá</p>
     </div>
   </div>
 </section>
@@ -682,7 +575,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <button id="closeCart" class="cart-close" aria-label="Cerrar bolsa de compras">×</button>
   </div>
   <div class="shipping-bar-wrap">
-    <p id="shippingBarText" class="shipping-bar-text">Envío gratis desde $300.000 COP</p>
+    <p id="shippingBarText" class="shipping-bar-text">Envío gratis desde $350.000 COP</p>
     <div class="shipping-bar-track"><div id="shippingBarFill" class="shipping-bar-fill" style="width:0%;"></div></div>
   </div>
   <div id="cartItems" class="cart-items"></div>
@@ -692,13 +585,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       <span id="cartTotal" class="cart-total-value">$0</span>
     </div>
     <button id="checkoutBtn" class="btn-gold">Proceder al Pago</button>
-    <p class="cart-shipping">Envío gratis a partir de $300.000 COP</p>
+    <p class="cart-shipping">Envío gratis desde $350.000 COP · Envíos especiales a EE. UU. y Panamá</p>
   </div>
 </aside>
 
 <div id="lightbox" role="dialog" aria-label="Vista ampliada de imagen" aria-modal="true">
   <button id="closeLightbox" class="lightbox-close" aria-label="Cerrar vista ampliada de imagen">×</button>
-  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-box">
+    <img id="lightboxImg" src="" alt="">
+    <p id="lightboxCaption" class="lightbox-caption"></p>
+  </div>
 </div>
 
 <div id="payModal" role="dialog" aria-label="Confirmar pedido" aria-modal="true">
@@ -716,7 +612,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       <button type="button" class="payment-option" data-method="Wompi">Wompi / PSE</button>
     </div>
     <p id="paymentHelper" class="payment-helper">
-      Reserva tu pieza y coordina el pago directo con Martha por WhatsApp.
+      Reserva tu pieza y coordina el pago directo con LÚA por WhatsApp.
     </p>
     <form id="payForm" class="pay-form">
       <div class="pay-field">
@@ -729,7 +625,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       </div>
       <div class="pay-field">
         <label class="pay-label" for="orderNotes">Color o nota especial (opcional)</label>
-        <input type="text" id="orderNotes" placeholder="Ej. Es para regalo, tono vino..." class="pay-input">
+        <input type="text" id="orderNotes" placeholder="Ej. Es para regalo, tono dorado..." class="pay-input">
       </div>
       <button type="submit" id="paySubmitBtn" class="btn-gold" style="margin-top:0.4rem;">Confirmar por WhatsApp</button>
       <p class="pay-security">Edición artesanal · Acompañamiento directo de Lúa Atelier</p>
@@ -763,23 +659,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
           <datalist id="countryCodes">
             <option value="+57">Colombia</option>
             <option value="+1">Estados Unidos / Canadá</option>
-            <option value="+34">España</option>
-            <option value="+52">México</option>
-            <option value="+54">Argentina</option>
-            <option value="+56">Chile</option>
-            <option value="+51">Perú</option>
-            <option value="+593">Ecuador</option>
             <option value="+507">Panamá</option>
-            <option value="+506">Costa Rica</option>
-            <option value="+58">Venezuela</option>
-            <option value="+55">Brasil</option>
-            <option value="+598">Uruguay</option>
-            <option value="+591">Bolivia</option>
-            <option value="+595">Paraguay</option>
-            <option value="+44">Reino Unido</option>
-            <option value="+33">Francia</option>
-            <option value="+49">Alemania</option>
-            <option value="+39">Italia</option>
           </datalist>
         </div>
         <div style="flex:1;">
@@ -795,9 +675,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         <input type="number" id="mathAnswer" required class="popup-input" style="width:80px;padding:10px;">
       </div>
       <button type="submit" class="btn-gold" style="margin-top:0.5rem;" id="popupSubmitBtn">Unirme al Atelier</button>
-      <p style="font-size:9px;color:#555555;text-align:center;margin-top:1rem;opacity:0.7;">
-        Al suscribirte, aceptas recibir nuestras novedades. Puedes darte de baja en cualquier momento.
-      </p>
     </form>
     <div id="emailPopupSuccess" class="hidden" style="text-align:center;padding:1.5rem 0;">
       <img src="/images/logo/lua-logo-dark.png" alt="Logo Lúa Design" class="logo pay-success-logo">
@@ -813,15 +690,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 </div>
 
 <div class="whatsapp-float" role="complementary" aria-label="Contacto por WhatsApp">
-  <div class="whatsapp-tooltip">¿Tienes dudas sobre tu pieza? <br><strong>Escríbele a Martha</strong></div>
-  <a href="https://wa.me/573168331986?text=Hola%20Martha%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20encantaron%20los%20bolsos.%20Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre..." target="_blank" rel="noopener noreferrer" class="whatsapp-btn" aria-label="Chatear con Martha por WhatsApp">
+  <div class="whatsapp-tooltip"><span class="lua-gold-shine" style="font-size:0.95rem;padding:0.15rem 0.55rem;">Consultar dudas directo con LÚA</span></div>
+  <a href="https://wa.me/573168331986?text=Hola%20L%C3%9AA%2C%20vi%20la%20colecci%C3%B3n%202027%20y%20quiero%20consultar%20sobre%20ANT%C3%8DA%20SHINE." target="_blank" rel="noopener noreferrer" class="whatsapp-btn" aria-label="Consultar dudas directo con LÚA por WhatsApp">
     <span class="whatsapp-badge" aria-hidden="true"></span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
 </div>
 
 <script>
-/* ============ 1. LOADER ============ */
 let loaderRemoved = false;
 function removeLoader() {
   if (loaderRemoved) return;
@@ -832,13 +708,11 @@ function removeLoader() {
 window.addEventListener('load', () => setTimeout(removeLoader, 900));
 setTimeout(removeLoader, 2500);
 
-/* ============ 2. REVEAL ============ */
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
 }), { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-/* ============ 3. TYPEWRITER ============ */
 (function(){
   const paragraphs = [...document.querySelectorAll('.typewriter-text p')];
   if (!paragraphs.length) return;
@@ -886,7 +760,6 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   paragraphs.forEach(p => obs.observe(p));
 })();
 
-/* ============ 4. MOTOR CARRUSEL 3D ============ */
 function buildCarousel(containerId, items, opts) {
   const c = document.getElementById(containerId);
   if (!c || !items.length) return;
@@ -937,9 +810,28 @@ function buildCarousel(containerId, items, opts) {
   })();
 }
 
-/* ============ 5. PRODUCTOS ============ */
+const ANTIA_DESC = `✨ ANTÍA SHINE by Lúa ✨\nUn diseño que ilumina cualquier look. Bolso tejido a mano, diseño artesanal, brillo y elegancia en una sola pieza.\nDisponible en 6 tonos, que puedes combinar para crear una versión única a tu estilo.\nMaterial: trapillo metalizado.\nElaboración: 100% hecho a mano en Cali, Colombia.\nEnvíos gratis desde $350.000 a toda Colombia y envíos especiales a Estados Unidos y Panamá.`;
+
 const PRODUCTS = [
-  { code:'bucket-elara-trapillo-rosa', name:'Élara', price:215000, tag:'Best Seller', group:'bestseller', stock:'2 piezas en lote', desc:'Bucket bag. Trapillo premium. Correa de eslabones ovalados tejidos individualmente.', colors:['Dusty Rose','Crème','Cappuccino'] },
+  {
+    code:'antia-shine-trapillo-metalizado',
+    name:'ANTÍA SHINE',
+    price:230000,
+    tag:'SHINE',
+    group:'bestseller',
+    stock:'6 piezas disponibles',
+    desc:'Bolso tejido a mano en trapillo metalizado. Brillo y elegancia en 6 tonos.',
+    fullDesc: ANTIA_DESC,
+    colors:['Plomo','Plata','Bronce','Dorado','Negro','Palo de rosa'],
+    gallery:[
+      { color:'Plomo', src:'/images/products/antia_shine/antiaplomo.jpg' },
+      { color:'Plata', src:'/images/products/antia_shine/antiaplata.jpg' },
+      { color:'Bronce', src:'/images/products/antia_shine/anthiabronce.jpg' },
+      { color:'Dorado', src:'/images/products/antia_shine/antiadorado.jpg' },
+      { color:'Negro', src:'/images/products/antia_shine/antianegro.jpg' },
+      { color:'Palo de rosa', src:'/images/products/antia_shine/antiapaloderosa.jpg' }
+    ]
+  },
   { code:'hobo-freya-cordon-beige', name:'Freya', price:235000, tag:'Statement', group:'natural', stock:'1 pieza disponible', desc:'Hobo bag. Macramé ancestral + crochet contemporáneo. +12 horas de trabajo.', colors:['Natural Sand','Terracotta','Olive'] },
   { code:'bucket-selene-lurex-lavanda', name:'Selene', price:225000, tag:'Noche', group:'noche', stock:'2 piezas en lote', desc:'Bucket bag. Trapillo con lurex de alta reflexión. La luna en cada puntada.', colors:['Lavender','Rose Gold','Pearl'] },
   { code:'bandolera-cassia-cordon-beige', name:'Cassia', price:195000, tag:'Versátil', group:'natural', stock:'Bajo pedido · 5 días', desc:'Bandolera. Cordón trenzado de alta densidad. Flecos frontales dinámicos.', colors:['Sand','Midnight','Cognac'] },
@@ -953,40 +845,91 @@ const PRODUCTS = [
   { code:'mini-bucket-sol-lurex-dorado', name:'Sol', price:165000, tag:'Brillo', group:'noche', stock:'2 piezas en lote', desc:'Mini bucket. Lurex de alta reflexión. La hora dorada en miniatura.', colors:['Golden','Silver','Bronze'] },
   { code:'mini-nyx-lurex-bronce', name:'Nyx', price:175000, tag:'Nocturna', group:'noche', stock:'1 pieza disponible', desc:'Mini bolso. Punto puff bicolor. Gran borla dorada. Alta costura.', colors:['Bronze/Silver','Gold/Black'] }
 ];
+
 const fmt = n => '$' + n.toLocaleString('es-CO');
-const FREE_SHIPPING_THRESHOLD = 300000;
+const FREE_SHIPPING_THRESHOLD = 350000;
 const WOMPI_CHECKOUT_URL = '';
 let activeFilter = 'all';
 let selectedPaymentMethod = 'WhatsApp';
 
-/* ============ 6. RENDER CATÁLOGO ============ */
+function getProductImage(p, color) {
+  if (p.gallery && p.gallery.length) {
+    const found = color ? p.gallery.find(g => g.color.toLowerCase() === color.toLowerCase()) : null;
+    return (found || p.gallery[0]).src;
+  }
+  return `/images/products/${p.code}-01.jpg`;
+}
+
 function renderCatalog() {
   const list = activeFilter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.group === activeFilter);
-  document.getElementById('catalogGrid').innerHTML = list.map((p, i) => `
-    <div class="product-card reveal" style="transition-delay:${(i%3)*0.08}s">
-      <div class="product-image-wrapper" onclick="openLightbox('/images/products/${p.code}-01.jpg')">
-        <div class="relative">
-          <span class="product-tag">${p.tag}</span>
-          <button type="button" class="share-btn" onclick="event.stopPropagation(); shareProduct('${p.code}', '${p.name.replace(/'/g, "\\'")}', ${p.price})" aria-label="Compartir bolso ${p.name}" title="Compartir ${p.name}">
-            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-          </button>
-          <img src="/images/products/${p.code}-01.jpg" alt="Bolso ${p.name} - ${p.desc}" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async" onerror="this.onerror=null; this.src='/images/products/${p.code}-01.jpeg'" class="product-image">
+  document.getElementById('catalogGrid').innerHTML = list.map((p, i) => {
+    const hasGallery = Array.isArray(p.gallery) && p.gallery.length > 0;
+    const mediaHtml = hasGallery
+      ? `
+        <div id="carousel-${p.code}" class="card-carousel" onclick="openAntiaLightbox()">
+          ${p.gallery.map(g => `<div class="card-slide"><img src="${g.src}" alt="${p.name} en tono ${g.color} tejido a mano en Cali" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async"></div>`).join('')}
         </div>
-      </div>
-      <div class="text-center">
-        <h3 class="product-name"><a href="/p/${p.code}">${p.name}</a></h3>
-        <p class="product-desc">${p.desc}</p>
-        <p class="stock-note">${p.stock}</p>
-        <select id="color-${p.code}" class="variant-select" aria-label="Seleccionar color para ${p.name}">
-          ${p.colors.map(c => `<option value="${c}">Color: ${c}</option>`).join('')}
-        </select>
-        <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1rem;">
-          <span class="product-price">${fmt(p.price)}</span>
+        <div id="dots-${p.code}" class="card-dots">
+          ${p.gallery.map((_, idx) => `<span class="card-dot ${idx === 0 ? 'active' : ''}"></span>`).join('')}
         </div>
-        <button type="button" onclick="addToCart('${p.code}')" class="product-btn" aria-label="Añadir bolso ${p.name} a la bolsa">Añadir a la Bolsa</button>
-      </div>
-    </div>`).join('');
+      `
+      : `
+        <img src="/images/products/${p.code}-01.jpg" alt="Bolso ${p.name} - ${p.desc}" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async" onerror="this.onerror=null; this.src='/images/products/${p.code}-01.jpeg'" style="width:100%;height:380px;object-fit:cover;" onclick="openLightbox('/images/products/${p.code}-01.jpg', '${p.name} — ${p.desc.replace(/'/g, "\\'")}')">
+      `;
+
+    return `
+      <div class="product-card reveal" style="transition-delay:${(i%3)*0.08}s">
+        <div class="product-image-wrapper">
+          <div class="relative">
+            <span class="product-tag">${p.tag}</span>
+            <button type="button" class="share-btn" onclick="event.stopPropagation(); shareProduct('${p.code}', '${p.name.replace(/'/g, "\\'")}', ${p.price})" aria-label="Compartir bolso ${p.name}" title="Compartir ${p.name}">
+              <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            </button>
+            ${mediaHtml}
+          </div>
+        </div>
+        <div class="text-center">
+          <h3 class="product-name"><a href="/p/${p.code}">${p.name}</a></h3>
+          <p class="product-desc">${p.desc}</p>
+          <p class="stock-note">${p.stock}</p>
+          <select id="color-${p.code}" class="variant-select" aria-label="Seleccionar color para ${p.name}" onchange="onProductColorChange('${p.code}', this.value)">
+            ${p.colors.map(c => `<option value="${c}">Color: ${c}</option>`).join('')}
+          </select>
+          <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1rem;">
+            <span class="product-price">${fmt(p.price)}</span>
+          </div>
+          <button type="button" onclick="addToCart('${p.code}')" class="product-btn" aria-label="Añadir bolso ${p.name} a la bolsa">Añadir a la Bolsa</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  const antia = PRODUCTS.find(x => x.code === 'antia-shine-trapillo-metalizado');
+  const track = document.getElementById('carousel-antia-shine-trapillo-metalizado');
+  if (antia && track) {
+    const dots = [...document.querySelectorAll('#dots-antia-shine-trapillo-metalizado .card-dot')];
+    track.addEventListener('scroll', () => {
+      const idx = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      const sel = document.getElementById('color-antia-shine-trapillo-metalizado');
+      if (sel && antia.gallery[idx]) sel.value = antia.gallery[idx].color;
+    }, { passive: true });
+  }
   document.querySelectorAll('#catalogGrid .reveal').forEach(el => io.observe(el));
+}
+
+function onProductColorChange(code, color) {
+  const p = PRODUCTS.find(x => x.code === code);
+  if (!p || !p.gallery) return;
+  const idx = p.gallery.findIndex(g => g.color === color);
+  const track = document.getElementById('carousel-' + code);
+  if (track && idx >= 0) track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
+}
+
+function openAntiaLightbox() {
+  const p = PRODUCTS.find(x => x.code === 'antia-shine-trapillo-metalizado');
+  const sel = document.getElementById('color-antia-shine-trapillo-metalizado');
+  const src = getProductImage(p, sel ? sel.value : '');
+  openLightbox(src, p.fullDesc);
 }
 
 document.querySelectorAll('#filterBar .filter-btn').forEach(btn => {
@@ -998,7 +941,6 @@ document.querySelectorAll('#filterBar .filter-btn').forEach(btn => {
   });
 });
 
-/* ============ 7. COMPARTIR ============ */
 function shareProduct(code, name, price) {
   const shareUrl = `${window.location.origin}/p/${code}`;
   const toast = document.getElementById('shareToast');
@@ -1012,15 +954,17 @@ function shareProduct(code, name, price) {
   }
 }
 
-/* ============ 8. LIGHTBOX ============ */
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
 function syncBodyScroll() {
   const anyOpen = cartPanel.classList.contains('open') || payModal.classList.contains('open') || lightbox.classList.contains('open') || document.getElementById('emailPopup')?.classList.contains('open');
   document.body.classList.toggle('modal-open', Boolean(anyOpen));
 }
-function openLightbox(src){
+function openLightbox(src, caption = ''){
   lightboxImg.src = src; lightboxImg.alt = 'Imagen ampliada del producto';
+  lightboxCaption.textContent = caption;
+  lightboxCaption.style.display = caption ? 'block' : 'none';
   lightboxImg.onerror = function(){ this.src = src.replace('.jpg','.jpeg'); };
   lightbox.classList.add('open'); syncBodyScroll();
 }
@@ -1028,7 +972,6 @@ function closeLightbox(){ lightbox.classList.remove('open'); syncBodyScroll(); }
 document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
 lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
 
-/* ============ 9. CARRITO ============ */
 let cart = JSON.parse(localStorage.getItem('lua_cart') || '[]');
 const cartPanel = document.getElementById('cartPanel');
 const cartOverlay = document.getElementById('cartOverlay');
@@ -1053,7 +996,7 @@ function updateShippingBar(total) {
   const pct = Math.min(100, Math.round((total / FREE_SHIPPING_THRESHOLD) * 100));
   document.getElementById('shippingBarFill').style.width = pct + '%';
   const textEl = document.getElementById('shippingBarText');
-  if (!total) textEl.textContent = 'Envío gratis desde $300.000 COP';
+  if (!total) textEl.textContent = 'Envío gratis desde $350.000 COP';
   else if (total >= FREE_SHIPPING_THRESHOLD) textEl.textContent = 'Envío nacional gratis desbloqueado';
   else textEl.textContent = `Agrega ${fmt(FREE_SHIPPING_THRESHOLD - total)} para envío gratis`;
 }
@@ -1072,9 +1015,10 @@ function renderCart(){
     const p=PRODUCTS.find(x=>x.code===item.code); if(!p) return '';
     const color = item.color || p.colors[0];
     const sub=p.price*item.qty; total+=sub;
+    const imgSrc = getProductImage(p, color);
     return `
       <div class="cart-item">
-        <img src="/images/products/${p.code}-01.jpg" alt="Bolso ${p.name}" class="cart-item-img" onerror="this.src='/images/products/${p.code}-01.jpeg'">
+        <img src="${imgSrc}" alt="Bolso ${p.name}" class="cart-item-img" onerror="this.src='/images/products/${p.code}-01.jpeg'">
         <div class="cart-item-info">
           <h4 class="cart-item-name">${p.name}</h4>
           <p class="cart-item-color">${color}</p>
@@ -1101,7 +1045,6 @@ document.getElementById('cartBtn').addEventListener('click', openCart);
 document.getElementById('closeCart').addEventListener('click', closeCart);
 cartOverlay.addEventListener('click', closeCart);
 
-/* ============ 10. CIERRE DE PEDIDO (WHATSAPP + NEQUI + WOMPI) ============ */
 function syncPaymentUI() {
   const helper = document.getElementById('paymentHelper');
   const btn = document.getElementById('paySubmitBtn');
@@ -1114,7 +1057,7 @@ function syncPaymentUI() {
       : 'Registramos tu pedido y coordinamos enlace de pago Wompi / PSE directo por WhatsApp.';
     btn.textContent = 'Continuar con Wompi / PSE';
   } else {
-    helper.textContent = 'Reserva tu pieza y coordina el pago directo con Martha por WhatsApp.';
+    helper.textContent = 'Reserva tu pieza y coordina el pago directo con LÚA por WhatsApp.';
     btn.textContent = 'Confirmar por WhatsApp';
   }
 }
@@ -1166,10 +1109,10 @@ document.getElementById('payForm').addEventListener('submit', async e => {
   }).filter(Boolean);
 
   const waMessage =
-    `Hola Martha, quiero confirmar mi pedido en Lúa Design:\n\n` +
+    `Hola LÚA, quiero confirmar mi pedido en Lúa Design:\n\n` +
     `*Cliente:* ${name}\n*Envío a:* ${city}\n*Método de pago:* ${selectedPaymentMethod}\n\n*Piezas:*\n${lines.join('\n')}\n\n` +
     `*Total:* ${fmt(total)} COP\n` +
-    `${total >= FREE_SHIPPING_THRESHOLD ? 'Envío: Gratis (supera $300.000 COP)' : 'Envío: Por confirmar según ciudad'}` +
+    `${total >= FREE_SHIPPING_THRESHOLD ? 'Envío: Gratis (supera $350.000 COP)' : 'Envío: Por confirmar según ciudad'}` +
     `${notes ? `\nNota: ${notes}` : ''}`;
 
   const waUrl = `https://wa.me/573168331986?text=${encodeURIComponent(waMessage)}`;
@@ -1206,11 +1149,9 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* ============ 11. CARRUSELES ============ */
 buildCarousel('panoramaCarousel', Array.from({length:13},(_,i)=>({src:'/images/hero/hero-'+String(i+1).padStart(2,'0')+'.jpg',alt:'Bolso Lúa número '+(i+1)})), {mode:'panorama',w:260,h:360,gap:20,r:0,speed:-0.15,perspective:1500,radius:560,tilt:0,captions:false});
 buildCarousel('orbitCarousel', Array.from({length:10},(_,i)=>{const num=String(i+1).padStart(2,'0');return {src:'/images/lifestyle/mujer-lua-'+num+'.jpg',alt:'Mujer Lúa modelo número '+(i+1),title:'N° '+num,subtitle:'Mujer Lúa',loading:i<3?'eager':'lazy'};}), {mode:'orbit',w:240,h:340,gap:35,r:0,speed:-0.1,perspective:1600,radius:520,tilt:-12,captions:true});
 
-/* ============ 12. MENÚ MÓVIL ============ */
 document.addEventListener('DOMContentLoaded', () => {
   const mobileBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
@@ -1225,7 +1166,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-/* ============ 13. POPUP ============ */
 document.addEventListener('DOMContentLoaded', () => {
   const popup = document.getElementById('emailPopup');
   const closeBtn = document.getElementById('closeEmailPopup');
@@ -1294,7 +1234,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-/* ============ 14. INIT ============ */
 renderCatalog();
 renderCart();
 </script>

@@ -33,6 +33,7 @@ logger.add(sys.stderr, level="INFO")
 SITE_URL = "https://www.luadesign.co"
 WHATSAPP_NUMBER = "573168331986"
 API_SECRET_KEY = os.getenv("LUA_API_KEY", "")
+FREE_SHIPPING_THRESHOLD = 350000
 
 ALLOWED_ORIGINS = [
     "https://www.luadesign.co",
@@ -69,7 +70,7 @@ def verify_api_key(request: Request):
 
 app = FastAPI(
     title="Lúa Design API",
-    version="2.2.0",
+    version="2.3.0",
     docs_url=None,
     redoc_url=None,
     openapi_url=None,
@@ -83,8 +84,39 @@ SITE_PAGES = [
     {"path": "/", "changefreq": "weekly", "priority": "1.0"},
 ]
 
+ANTIA_GALLERY = [
+    {"color": "Plomo", "image": "/images/products/antia_shine/antiaplomo.jpg"},
+    {"color": "Plata", "image": "/images/products/antia_shine/antiaplata.jpg"},
+    {"color": "Bronce", "image": "/images/products/antia_shine/anthiabronce.jpg"},
+    {"color": "Dorado", "image": "/images/products/antia_shine/antiadorado.jpg"},
+    {"color": "Negro", "image": "/images/products/antia_shine/antianegro.jpg"},
+    {"color": "Palo de rosa", "image": "/images/products/antia_shine/antiapaloderosa.jpg"},
+]
+
+ANTIA_FULL_DESC = (
+    "✨ ANTÍA SHINE by Lúa ✨\n"
+    "Un diseño que ilumina cualquier look. Bolso tejido a mano, diseño artesanal, "
+    "brillo y elegancia en una sola pieza.\n"
+    "Disponible en 6 tonos, que puedes combinar para crear una versión única a tu estilo.\n"
+    "Material: trapillo metalizado.\n"
+    "Elaboración: 100% hecho a mano en Cali, Colombia.\n"
+    "Envíos gratis desde $350.000 a toda Colombia y envíos especiales a Estados Unidos y Panamá."
+)
+
 PRODUCTS = [
-    {"code": "bucket-elara-trapillo-rosa", "name": "Élara", "price": 215000, "tag": "Best Seller", "stock": "2 piezas en lote", "colors": ["Dusty Rose", "Crème", "Cappuccino"], "desc": "Bucket bag. Trapillo premium. Correa de eslabones ovalados tejidos individualmente.", "image": "/images/products/bucket-elara-trapillo-rosa-01.jpg", "material": "Trapillo premium"},
+    {
+        "code": "antia-shine-trapillo-metalizado",
+        "name": "ANTÍA SHINE",
+        "price": 230000,
+        "tag": "SHINE",
+        "stock": "6 piezas disponibles",
+        "colors": ["Plomo", "Plata", "Bronce", "Dorado", "Negro", "Palo de rosa"],
+        "desc": "Un diseño que ilumina cualquier look. Bolso tejido a mano en trapillo metalizado, brillo y elegancia en una sola pieza.",
+        "full_desc": ANTIA_FULL_DESC,
+        "image": "/images/products/antia_shine/antiaplomo.jpg",
+        "gallery": ANTIA_GALLERY,
+        "material": "Trapillo metalizado",
+    },
     {"code": "hobo-freya-cordon-beige", "name": "Freya", "price": 235000, "tag": "Statement", "stock": "1 pieza disponible", "colors": ["Natural Sand", "Terracotta", "Olive"], "desc": "Hobo bag. Macramé ancestral + crochet contemporáneo. +12 horas de trabajo.", "image": "/images/products/hobo-freya-cordon-beige-01.jpg", "material": "Cordón y macramé"},
     {"code": "bucket-selene-lurex-lavanda", "name": "Selene", "price": 225000, "tag": "Noche", "stock": "2 piezas en lote", "colors": ["Lavender", "Rose Gold", "Pearl"], "desc": "Bucket bag. Trapillo con lurex de alta reflexión. La luna en cada puntada.", "image": "/images/products/bucket-selene-lurex-lavanda-01.jpg", "material": "Trapillo con lurex"},
     {"code": "bandolera-cassia-cordon-beige", "name": "Cassia", "price": 195000, "tag": "Versátil", "stock": "Bajo pedido · 5 días", "colors": ["Sand", "Midnight", "Cognac"], "desc": "Bandolera. Cordón trenzado de alta densidad. Flecos frontales dinámicos.", "image": "/images/products/bandolera-cassia-cordon-beige-01.jpg", "material": "Cordón trenzado"},
@@ -98,6 +130,10 @@ PRODUCTS = [
     {"code": "mini-bucket-sol-lurex-dorado", "name": "Sol", "price": 165000, "tag": "Brillo", "stock": "2 piezas en lote", "colors": ["Golden", "Silver", "Bronze"], "desc": "Mini bucket. Lurex de alta reflexión. La hora dorada en miniatura.", "image": "/images/products/mini-bucket-sol-lurex-dorado-01.jpg", "material": "Lurex"},
     {"code": "mini-nyx-lurex-bronce", "name": "Nyx", "price": 175000, "tag": "Nocturna", "stock": "1 pieza disponible", "colors": ["Bronze/Silver", "Gold/Black"], "desc": "Mini bolso. Punto puff bicolor. Gran borla dorada. Alta costura.", "image": "/images/products/mini-nyx-lurex-bronce-01.jpg", "material": "Lurex"},
 ]
+
+LEGACY_CODE_REDIRECTS = {
+    "bucket-elara-trapillo-rosa": "antia-shine-trapillo-metalizado",
+}
 
 
 def format_price(n: int) -> str:
@@ -334,17 +370,17 @@ async def serve_robots():
 @app.get("/llms.txt", response_class=Response)
 async def serve_llms_txt():
     lines = [
-        "# Lúa Design (Lúa Atelier)",
+        "# Lúa Design (Lúa Atelier) — Colección 2027",
         "",
         "> Atelier de bolsos de alta costura tejidos 100% a mano en Cali, Colombia. "
-        "Fundado por Martha García. Piezas artesanales en trapillo premium, cordón trenzado, "
-        "cintas aterciopeladas, macramé y lurex.",
+        "Fundado por Martha García. Piezas artesanales en trapillo metalizado, trapillo premium, "
+        "cordón trenzado, cintas aterciopeladas, macramé y lurex.",
         "",
         "## Información clave",
         f"- Sitio web: {SITE_URL}/",
-        "- Ubicación: Cali, Valle del Cauca, Colombia (envíos nacionales)",
+        "- Ubicación: Cali, Valle del Cauca, Colombia (envíos gratis desde $350.000 COP a toda Colombia; envíos especiales a Estados Unidos y Panamá)",
         "- Fundadora: Martha García",
-        "- Rango de precios: $165.000 - $235.000 COP (envío gratis desde $300.000 COP)",
+        "- Rango de precios: $165.000 - $235.000 COP",
         "- Contacto / WhatsApp: +57 316 833 1986",
         "- Instagram: https://www.instagram.com/lua.design.col/",
         "- Correo: marthaisagq@gmail.com",
@@ -355,8 +391,10 @@ async def serve_llms_txt():
     for p in PRODUCTS:
         price_fmt = format_price(p["price"])
         material = p.get("material", "Tejido artesanal")
+        colors_str = ", ".join(p.get("colors", []))
         lines.append(
             f"- [{p['name']}]({SITE_URL}/p/{p['code']}): {p['desc']} "
+            f"Colores: {colors_str}. Stock: {p.get('stock', 'Bajo pedido')}. "
             f"Material: {material}. Precio: {price_fmt} COP."
         )
     lines.append("")
@@ -366,20 +404,34 @@ async def serve_llms_txt():
 
 @app.get("/p/{product_code}", response_class=HTMLResponse)
 async def serve_product_page(product_code: str):
-    product = next((p for p in PRODUCTS if p["code"] == product_code), None)
+    resolved_code = LEGACY_CODE_REDIRECTS.get(product_code, product_code)
+    product = next((p for p in PRODUCTS if p["code"] == resolved_code), None)
     if not product:
         raise HTTPException(status_code=404, detail="Producto no encontrado")
 
     name = escape(product["name"])
     desc = escape(product["desc"])
+    full_desc = escape(product.get("full_desc", product["desc"]))
     tag = escape(product["tag"])
     stock = escape(product.get("stock", "Bajo pedido · 5 días"))
     material = escape(product.get("material", "Tejido artesanal"))
     colors = product.get("colors", ["Natural"])
     price_num = product["price"]
     price_fmt = format_price(price_num)
-    canonical = f"{SITE_URL}/p/{product_code}"
-    image_url = f"{SITE_URL}{product['image']}"
+    canonical = f"{SITE_URL}/p/{product['code']}"
+
+    gallery = product.get("gallery") or [
+        {"color": colors[0], "image": product["image"]}
+    ]
+    image_urls_json = json.dumps(
+        [{"color": g["color"], "src": g["image"]} for g in gallery],
+        ensure_ascii=False,
+    )
+    schema_images_json = json.dumps(
+        [f"{SITE_URL}{g['image']}" for g in gallery],
+        ensure_ascii=False,
+    )
+    primary_image_url = f"{SITE_URL}{gallery[0]['image']}"
 
     color_options_html = "\n".join(
         f'          <option value="{escape(c)}">{escape(c)}</option>' for c in colors
@@ -390,37 +442,52 @@ async def serve_product_page(product_code: str):
             "name": product["name"],
             "price": product["price"],
             "colors": colors,
+            "fullDesc": product.get("full_desc", product["desc"]),
         },
         ensure_ascii=False,
     )
 
     wa_text = (
-        f"Hola Martha, me interesa el bolso {product['name']} "
+        f"Hola Lúa, me interesa el bolso {product['name']} "
         f"({price_fmt} COP) de Lúa Design.\n{canonical}"
     )
     wa_url = f"https://wa.me/{WHATSAPP_NUMBER}?text={urllib.parse.quote(wa_text)}"
+    consult_wa_text = (
+        f"Hola LÚA, quiero consultar dudas sobre {product['name']} "
+        f"({price_fmt} COP).\n{canonical}"
+    )
+    consult_wa_url = f"https://wa.me/{WHATSAPP_NUMBER}?text={urllib.parse.quote(consult_wa_text)}"
+
+    carousel_slides_html = "\n".join(
+        f'          <div class="slide" data-index="{idx}" data-color="{escape(g["color"])}">'
+        f'<img src="{escape(g["image"])}" alt="Bolso {name} en tono {escape(g["color"])} tejido a mano en Cali">'
+        f'<span class="slide-badge">{escape(g["color"])}</span></div>'
+        for idx, g in enumerate(gallery)
+    )
+    dots_html = "\n".join(
+        f'          <button type="button" class="dot{" active" if idx == 0 else ""}" data-index="{idx}" aria-label="Ver tono {escape(g["color"])}"></button>'
+        for idx, g in enumerate(gallery)
+    )
 
     html = f"""<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{name} | Bolso de Crochet Hecho a Mano en Cali | Lúa Design</title>
-<meta name="description" content="{desc} Hecho a mano en Cali, Colombia. Precio: {price_fmt} COP. Envíos nacionales.">
+<title>{name} | Bolso de Crochet Hecho a Mano en Cali | Lúa Design 2027</title>
+<meta name="description" content="{desc} Hecho a mano en Cali, Colombia. Precio: {price_fmt} COP. Envíos gratis desde $350.000 COP.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="product">
 <meta property="og:title" content="{name} — Lúa Design">
 <meta property="og:description" content="{desc} Precio: {price_fmt} COP">
-<meta property="og:image" content="{image_url}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="1200">
+<meta property="og:image" content="{primary_image_url}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="es_CO">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{name} — Lúa Design">
 <meta name="twitter:description" content="{desc} Precio: {price_fmt} COP">
-<meta name="twitter:image" content="{image_url}">
+<meta name="twitter:image" content="{primary_image_url}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -430,8 +497,8 @@ async def serve_product_page(product_code: str):
   "@type": "Product",
   "name": "{name}",
   "description": "{desc}",
-  "image": ["{image_url}"],
-  "sku": "{product_code}",
+  "image": {schema_images_json},
+  "sku": "{product['code']}",
   "material": "{material}",
   "brand": {{
     "@type": "Brand",
@@ -451,49 +518,132 @@ async def serve_product_page(product_code: str):
   *, *::before, *::after {{ box-sizing: border-box; margin: 0; padding: 0; }}
   body {{ background: #FAFAF7; color: #0A0A0A; font-family: 'Inter', sans-serif; line-height: 1.6; }}
   button, select {{ font-family: inherit; cursor: pointer; }}
-  .topbar {{ padding: 1.25rem 1.5rem; border-bottom: 1px solid #E8E5DF; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; }}
-  .topbar a {{ text-decoration: none; color: #0A0A0A; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; letter-spacing: 0.08em; }}
-  .topbar .back {{ font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: #555555; }}
-  .wrap {{ max-width: 1000px; margin: 3rem auto; padding: 0 1.5rem; display: grid; grid-template-columns: 1fr; gap: 2.5rem; }}
-  @media (min-width: 768px) {{ .wrap {{ grid-template-columns: 1fr 1fr; align-items: center; }} }}
-  .photo img {{ width: 100%; height: auto; display: block; border-radius: 2px; box-shadow: 0 20px 50px rgba(10,10,10,0.08); }}
-  .tag {{ font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: #B8935A; margin-bottom: 0.75rem; display: inline-block; }}
-  h1 {{ font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 400; line-height: 1.1; margin-bottom: 0.65rem; }}
-  .price {{ font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: #0A0A0A; margin-bottom: 1rem; }}
-  .desc {{ color: #555555; font-size: 0.95rem; margin-bottom: 1rem; }}
+  a {{ text-decoration: none; color: inherit; }}
+
+  /* Navbar idéntico al de la home */
+  .nav-glass {{
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.94); backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(10,10,10,0.08);
+  }}
+  .nav-inner {{ max-width: 80rem; margin: 0 auto; padding: 0 1.5rem; height: 5rem; display: flex; align-items: center; justify-content: space-between; }}
+  .nav-logo-link {{ display: flex; align-items: center; gap: 0.9rem; }}
+  .nav-logo-link img {{ height: 3.5rem; width: auto; }}
+  .nav-logo-text {{ font-family: 'Cormorant Garamond', serif; font-size: 2rem; letter-spacing: 0.1em; color: #0A0A0A; }}
+  .nav-desktop {{ display: none; align-items: center; gap: 2rem; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #0A0A0A; }}
+  .nav-desktop a:hover {{ color: #B8935A; }}
+  @media (min-width: 768px) {{ .nav-desktop {{ display: flex; }} }}
+  .nav-actions {{ display: flex; align-items: center; gap: 1rem; }}
+  .cart-link {{ position: relative; display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #0A0A0A; }}
+  .cart-badge {{ background: #0A0A0A; color: #FFFFFF; font-size: 10px; width: 1.25rem; height: 1.25rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; }}
+
+  .wrap {{ max-width: 1080px; margin: 2.5rem auto; padding: 0 1.5rem; display: grid; grid-template-columns: 1fr; gap: 2.5rem; }}
+  @media (min-width: 860px) {{ .wrap {{ grid-template-columns: 1.05fr 0.95fr; align-items: start; }} }}
+
+  /* Carrusel dinámico sin flechas */
+  .carousel-shell {{ position: relative; background: #FFFFFF; border: 1px solid #E8E5DF; border-radius: 2px; overflow: hidden; box-shadow: 0 20px 50px rgba(10,10,10,0.06); }}
+  .slides-track {{ display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; }}
+  .slides-track::-webkit-scrollbar {{ display: none; }}
+  .slide {{ flex: 0 0 100%; scroll-snap-align: start; position: relative; aspect-ratio: 1 / 1; cursor: zoom-in; }}
+  .slide img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+  .slide-badge {{ position: absolute; bottom: 0.9rem; left: 0.9rem; background: rgba(255,255,255,0.92); color: #0A0A0A; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.35rem 0.75rem; border: 1px solid #E8E5DF; }}
+  .dots {{ display: flex; justify-content: center; gap: 0.5rem; padding: 0.9rem 1rem; background: #FFFFFF; border-top: 1px solid #F0EDE6; }}
+  .dot {{ width: 8px; height: 8px; border-radius: 50%; border: none; background: #DCD7CE; transition: all 0.25s ease; }}
+  .dot.active {{ width: 22px; border-radius: 999px; background: #B8935A; }}
+  .zoom-hint {{ text-align: center; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: #777777; padding-bottom: 0.85rem; background: #FFFFFF; }}
+
+  .tag {{ font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: #B8935A; margin-bottom: 0.65rem; display: inline-block; }}
+  h1 {{ font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 400; line-height: 1.08; margin-bottom: 0.5rem; }}
+  .price {{ font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: #0A0A0A; margin-bottom: 0.85rem; }}
+  .desc {{ color: #444444; font-size: 0.92rem; white-space: pre-line; margin-bottom: 1rem; }}
   .stock {{ font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #8A6A3B; margin-bottom: 1.25rem; }}
   .label {{ display: block; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #555555; margin-bottom: 0.4rem; }}
   .select {{ width: 100%; padding: 0.8rem 0.95rem; border: 1px solid #DCD7CE; background: #FFFFFF; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.1rem; outline: none; }}
-  .select:focus {{ border-color: #B8935A; }}
-  .methods {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 1.25rem; }}
+  .methods {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 1.2rem; }}
   .method-btn {{ border: 1px solid #DCD7CE; background: #FFFFFF; padding: 0.65rem 0.35rem; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: #555555; }}
   .method-btn.active {{ background: #0A0A0A; color: #FFFFFF; border-color: #0A0A0A; font-weight: 600; }}
-  .meta {{ border-top: 1px solid #E8E5DF; border-bottom: 1px solid #E8E5DF; padding: 1rem 0; margin: 1.5rem 0; font-size: 0.85rem; color: #555555; }}
-  .meta p {{ margin-bottom: 0.4rem; }}
-  .meta strong {{ color: #0A0A0A; font-weight: 500; }}
-  .btn {{ display: inline-block; background: #0A0A0A; color: #FFFFFF; text-decoration: none; border: 1px solid #0A0A0A; padding: 1rem 2rem; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 600; transition: background 0.3s ease; text-align: center; width: 100%; margin-bottom: 0.7rem; }}
+  .btn {{ display: block; background: #0A0A0A; color: #FFFFFF; border: 1px solid #0A0A0A; padding: 1rem 2rem; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 600; width: 100%; margin-bottom: 0.7rem; transition: background 0.3s ease; }}
   .btn:hover {{ background: #B8935A; border-color: #B8935A; }}
-  .btn-outline {{ display: inline-block; background: #FFFFFF; color: #0A0A0A; border: 1px solid #0A0A0A; padding: 0.9rem 1.5rem; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; text-align: center; width: 100%; }}
-  .btn-outline:hover {{ border-color: #B8935A; color: #B8935A; }}
-  .secondary {{ display: block; text-align: center; margin-top: 1rem; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: #555555; text-decoration: none; }}
-  .toast {{ position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: #0A0A0A; color: #FFFFFF; padding: 0.8rem 1.5rem; border-radius: 999px; font-size: 0.82rem; opacity: 0; pointer-events: none; transition: all 0.3s ease; }}
+  .btn-outline {{ display: block; background: #FFFFFF; color: #0A0A0A; border: 1px solid #0A0A0A; padding: 0.9rem 1.5rem; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; width: 100%; }}
+  .meta {{ border-top: 1px solid #E8E5DF; border-bottom: 1px solid #E8E5DF; padding: 1rem 0; margin: 1.4rem 0; font-size: 0.84rem; color: #555555; }}
+  .meta p {{ margin-bottom: 0.35rem; }}
+  .meta strong {{ color: #0A0A0A; font-weight: 500; }}
+
+  /* CTA dorado con destello de izquierda a derecha */
+  .cta-lua-shine {{
+    display: inline-flex; align-items: center; justify-content: center; width: 100%;
+    padding: 0.95rem 1.25rem; margin-top: 0.35rem; border-radius: 2px;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.28rem; font-weight: 600; letter-spacing: 0.08em;
+    color: #5C4014; border: 1px solid #D4AF6A;
+    background: linear-gradient(110deg, #FBF6EC 0%, #F3E4C2 38%, #FFFDF8 50%, #E8CFA0 62%, #FBF6EC 100%);
+    background-size: 240% 100%;
+    animation: luaGoldSweep 3.4s ease-in-out infinite;
+    box-shadow: 0 8px 24px rgba(184, 147, 90, 0.18);
+  }}
+  @keyframes luaGoldSweep {{
+    0% {{ background-position: 100% 50%; }}
+    55% {{ background-position: 0% 50%; }}
+    100% {{ background-position: 100% 50%; }}
+  }}
+  .secondary {{ display: block; text-align: center; margin-top: 0.9rem; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: #555555; }}
+
+  /* Lightbox con descripción completa */
+  .lb-modal {{ position: fixed; inset: 0; z-index: 200; background: rgba(10,10,10,0.92); display: none; align-items: center; justify-content: center; padding: 1.5rem; overflow-y: auto; }}
+  .lb-modal.open {{ display: flex; }}
+  .lb-card {{ background: #FFFFFF; max-width: 880px; width: 100%; display: grid; grid-template-columns: 1fr; overflow: hidden; border-radius: 2px; position: relative; }}
+  @media (min-width: 768px) {{ .lb-card {{ grid-template-columns: 1.15fr 0.85fr; }} }}
+  .lb-close {{ position: absolute; top: 0.75rem; right: 0.75rem; z-index: 10; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.95); color: #0A0A0A; font-size: 1.5rem; border: 1px solid #E8E5DF; }}
+  .lb-img-wrap {{ background: #FAFAF7; display: flex; align-items: center; justify-content: center; }}
+  .lb-img-wrap img {{ width: 100%; max-height: 75vh; object-fit: contain; }}
+  .lb-body {{ padding: 2rem; display: flex; flex-direction: column; justify-content: center; gap: 1rem; }}
+  .lb-body h2 {{ font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; }}
+  .lb-desc {{ font-size: 0.92rem; color: #444444; white-space: pre-line; }}
+
+  .toast {{ position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: #0A0A0A; color: #FFFFFF; padding: 0.8rem 1.5rem; border-radius: 999px; font-size: 0.82rem; opacity: 0; pointer-events: none; transition: all 0.3s ease; z-index: 300; }}
   .toast.show {{ opacity: 1; transform: translateX(-50%) translateY(0); }}
 </style>
 </head>
 <body>
-  <header class="topbar">
-    <a href="/">Lúa Design</a>
-    <a href="/#coleccion" class="back">← Ver colección</a>
-  </header>
-  <main class="wrap">
-    <div class="photo">
-      <img src="{image_url}" alt="Bolso {name} de crochet hecho a mano en Cali por Lúa Design">
+  <nav class="nav-glass" role="navigation" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo-link" aria-label="Lúa Design - Inicio">
+        <img src="/images/logo/lua-logo-dark.png" alt="Logo Lúa Design">
+        <span class="nav-logo-text">Lúa</span>
+      </a>
+      <div class="nav-desktop">
+        <a href="/#coleccion">Colección</a>
+        <a href="/#mujeres">Mujeres Lúa</a>
+        <a href="/#historia">Atelier</a>
+        <a href="/#materiales">Materiales</a>
+        <a href="/#contacto">Contacto</a>
+      </div>
+      <div class="nav-actions">
+        <a href="/#coleccion" class="cart-link">
+          <span>Bolsa</span>
+          <span id="navCartCount" class="cart-badge">0</span>
+        </a>
+      </div>
     </div>
+  </nav>
+
+  <main class="wrap">
+    <div>
+      <div class="carousel-shell">
+        <div id="slidesTrack" class="slides-track" role="region" aria-label="Galería de colores de {name}">
+{carousel_slides_html}
+        </div>
+        <div id="carouselDots" class="dots" aria-label="Indicadores de color">
+{dots_html}
+        </div>
+        <p class="zoom-hint">Desliza para ver los 6 tonos · Toca para ampliar y leer detalles</p>
+      </div>
+    </div>
+
     <div>
       <span class="tag">{tag}</span>
       <h1>{name}</h1>
       <p class="price">{price_fmt} COP</p>
-      <p class="desc">{desc}</p>
+      <p class="desc">{full_desc}</p>
       <p class="stock">{stock}</p>
 
       <label class="label" for="colorSelect">Elige tu color</label>
@@ -514,18 +664,93 @@ async def serve_product_page(product_code: str):
       <div class="meta">
         <p><strong>Material:</strong> {material}</p>
         <p><strong>Elaboración:</strong> 100% hecho a mano en Cali, Colombia</p>
-        <p><strong>Envíos:</strong> Gratis desde $300.000 COP (Cali y toda Colombia)</p>
+        <p><strong>Envíos:</strong> Gratis desde $350.000 COP a toda Colombia · Envíos especiales a Estados Unidos y Panamá</p>
       </div>
 
-      <a href="{wa_url}" target="_blank" rel="noopener noreferrer" class="secondary">Consultar dudas directo con Martha</a>
+      <a href="{consult_wa_url}" target="_blank" rel="noopener noreferrer" class="cta-lua-shine">
+        Consultar dudas directo con LÚA
+      </a>
       <a href="/#coleccion" class="secondary">Explorar las 13 piezas de la colección</a>
     </div>
   </main>
+
+  <div id="productLightbox" class="lb-modal" role="dialog" aria-modal="true" aria-label="Vista ampliada del producto">
+    <div class="lb-card">
+      <button type="button" id="lbClose" class="lb-close" aria-label="Cerrar vista ampliada">×</button>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="{primary_image_url}" alt="{name}">
+      </div>
+      <div class="lb-body">
+        <span class="tag" id="lbColorLabel">{colors[0]}</span>
+        <h2>{name} — {price_fmt} COP</h2>
+        <p class="lb-desc">{full_desc}</p>
+        <a href="{wa_url}" target="_blank" rel="noopener noreferrer" class="btn" style="margin-bottom:0;">Pedir este tono por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast">Añadido a tu bolsa</div>
 
   <script>
     const PRODUCT = {product_json};
+    const GALLERY = {image_urls_json};
     let selectedMethod = 'WhatsApp';
+    let currentSlide = 0;
+
+    const track = document.getElementById('slidesTrack');
+    const dots = [...document.querySelectorAll('#carouselDots .dot')];
+    const colorSelect = document.getElementById('colorSelect');
+    const lb = document.getElementById('productLightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbColorLabel = document.getElementById('lbColorLabel');
+
+    function syncCartBadge() {{
+      const cart = JSON.parse(localStorage.getItem('lua_cart') || '[]');
+      const total = cart.reduce((s, i) => s + (i.qty || 1), 0);
+      const badge = document.getElementById('navCartCount');
+      if (badge) badge.textContent = total;
+    }}
+    syncCartBadge();
+
+    function goToSlide(idx) {{
+      if (!track || !GALLERY.length) return;
+      currentSlide = ((idx % GALLERY.length) + GALLERY.length) % GALLERY.length;
+      track.scrollTo({{ left: currentSlide * track.clientWidth, behavior: 'smooth' }});
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      const item = GALLERY[currentSlide];
+      if (item && colorSelect) {{
+        const match = [...colorSelect.options].find(o => o.value.toLowerCase() === item.color.toLowerCase());
+        if (match) colorSelect.value = match.value;
+      }}
+    }}
+
+    dots.forEach(dot => dot.addEventListener('click', () => goToSlide(Number(dot.dataset.index))));
+    colorSelect.addEventListener('change', () => {{
+      const idx = GALLERY.findIndex(g => g.color.toLowerCase() === colorSelect.value.toLowerCase());
+      if (idx >= 0) goToSlide(idx);
+    }});
+
+    track.addEventListener('scroll', () => {{
+      const idx = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+      if (idx !== currentSlide && idx >= 0 && idx < GALLERY.length) {{
+        currentSlide = idx;
+        dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      }}
+    }}, {{ passive: true }});
+
+    document.querySelectorAll('.slide').forEach(slide => {{
+      slide.addEventListener('click', () => {{
+        const idx = Number(slide.dataset.index || 0);
+        const item = GALLERY[idx] || GALLERY[0];
+        lbImg.src = item.src;
+        lbImg.alt = `${{PRODUCT.name}} en tono ${{item.color}}`;
+        lbColorLabel.textContent = `Tono: ${{item.color}}`;
+        lb.classList.add('open');
+      }});
+    }});
+
+    document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+    lb.addEventListener('click', e => {{ if (e.target === lb) lb.classList.remove('open'); }});
 
     document.querySelectorAll('.method-btn').forEach(btn => {{
       btn.addEventListener('click', () => {{
@@ -543,20 +768,21 @@ async def serve_product_page(product_code: str):
     }}
 
     document.getElementById('addBagBtn').addEventListener('click', () => {{
-      const color = document.getElementById('colorSelect').value;
+      const color = colorSelect.value;
       const cart = JSON.parse(localStorage.getItem('lua_cart') || '[]');
       const existing = cart.find(i => i.code === PRODUCT.code && i.color === color);
       if (existing) existing.qty++;
       else cart.push({{ code: PRODUCT.code, color, qty: 1 }});
       localStorage.setItem('lua_cart', JSON.stringify(cart));
+      syncCartBadge();
       showToast(`${{PRODUCT.name}} (${{color}}) añadido a tu bolsa`);
     }});
 
     document.getElementById('buyNowBtn').addEventListener('click', () => {{
-      const color = document.getElementById('colorSelect').value;
+      const color = colorSelect.value;
       const priceFmt = '$' + PRODUCT.price.toLocaleString('es-CO');
       const msg =
-        `Hola Martha, quiero comprar esta pieza en Lúa Design:\\n\\n` +
+        `Hola LÚA, quiero comprar esta pieza en Lúa Design:\\n\\n` +
         `*Pieza:* ${{PRODUCT.name}}\\n` +
         `*Color:* ${{color}}\\n` +
         `*Precio:* ${{priceFmt}} COP\\n` +
