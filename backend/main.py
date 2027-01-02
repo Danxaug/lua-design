@@ -70,7 +70,7 @@ def verify_api_key(request: Request):
 
 app = FastAPI(
     title="Lúa Design API",
-    version="2.3.0",
+    version="2.5.0",
     docs_url=None,
     redoc_url=None,
     openapi_url=None,
@@ -84,7 +84,7 @@ SITE_PAGES = [
     {"path": "/", "changefreq": "weekly", "priority": "1.0"},
 ]
 
-ANTIA_GALLERY = [
+ANTIA_SHINE_GALLERY = [
     {"color": "Plomo", "image": "/images/products/antia_shine/antiaplomo.jpg"},
     {"color": "Plata", "image": "/images/products/antia_shine/antiaplata.jpg"},
     {"color": "Bronce", "image": "/images/products/antia_shine/anthiabronce.jpg"},
@@ -93,12 +93,43 @@ ANTIA_GALLERY = [
     {"color": "Palo de rosa", "image": "/images/products/antia_shine/antiapaloderosa.jpg"},
 ]
 
-ANTIA_FULL_DESC = (
+ANTIA_SHINE_FULL_DESC = (
     "✨ ANTÍA SHINE by Lúa ✨\n"
     "Un diseño que ilumina cualquier look. Bolso tejido a mano, diseño artesanal, "
     "brillo y elegancia en una sola pieza.\n"
     "Disponible en 6 tonos, que puedes combinar para crear una versión única a tu estilo.\n"
     "Material: trapillo metalizado.\n"
+    "Elaboración: 100% hecho a mano en Cali, Colombia.\n"
+    "Envíos gratis desde $350.000 a toda Colombia y envíos especiales a Estados Unidos y Panamá."
+)
+
+ANTIA_GALLERY = [
+    {"color": "Burdeos", "image": "/images/products/antia/burdeos.jpg"},
+    {"color": "Negro", "image": "/images/products/antia/negro.jpg"},
+    {"color": "Negro y gris", "image": "/images/products/antia/negroygris.jpg"},
+    {"color": "Terracota y chocolate", "image": "/images/products/antia/terracotaychocolate.jpg"},
+    {"color": "Vainilla", "image": "/images/products/antia/vainilla.jpg"},
+]
+
+ANTIA_FULL_DESC = (
+    "ANTÍA | Lúa\n"
+    "Un diseño que combina creatividad, textura y elegancia. ✨\n"
+    "ANTÍA es un bolso tejido a mano en crochet, con detalles que lo hacen único y una personalidad que no pasa desapercibida.\n"
+    "Su diseño permite jugar con los colores: puedes elegirlo en un solo tono o combinar diferentes tonalidades para crear una pieza que refleje tu estilo.\n"
+    "Cada ANTÍA es una creación artesanal, tejida con dedicación y el sello único de Lúa. 🤍\n"
+    "Tú eliges los colores, Lúa lo teje para ti."
+)
+
+MACARENA_GALLERY = [
+    {"color": "Negro", "image": "/images/products/macarena/negro.jpg"},
+    {"color": "Crema", "image": "/images/products/macarena/marfil.jpg"},
+    {"color": "Verde salvia", "image": "/images/products/macarena/verdesalvia.jpg"},
+]
+
+MACARENA_FULL_DESC = (
+    "Bolso Macarena de Lúa tejido a mano en crochet de relieve. Silueta redondeada, "
+    "asa trenzada con argollas doradas y lazada frontal con terminales metálicos.\n"
+    "Disponible en Negro, Crema y Verde salvia (y otros tonos bajo pedido).\n"
     "Elaboración: 100% hecho a mano en Cali, Colombia.\n"
     "Envíos gratis desde $350.000 a toda Colombia y envíos especiales a Estados Unidos y Panamá."
 )
@@ -112,16 +143,40 @@ PRODUCTS = [
         "stock": "6 piezas disponibles",
         "colors": ["Plomo", "Plata", "Bronce", "Dorado", "Negro", "Palo de rosa"],
         "desc": "Un diseño que ilumina cualquier look. Bolso tejido a mano en trapillo metalizado, brillo y elegancia en una sola pieza.",
-        "full_desc": ANTIA_FULL_DESC,
+        "full_desc": ANTIA_SHINE_FULL_DESC,
         "image": "/images/products/antia_shine/antiaplomo.jpg",
-        "gallery": ANTIA_GALLERY,
+        "gallery": ANTIA_SHINE_GALLERY,
         "material": "Trapillo metalizado",
     },
-    {"code": "hobo-freya-cordon-beige", "name": "Freya", "price": 235000, "tag": "Statement", "stock": "1 pieza disponible", "colors": ["Natural Sand", "Terracotta", "Olive"], "desc": "Hobo bag. Macramé ancestral + crochet contemporáneo. +12 horas de trabajo.", "image": "/images/products/hobo-freya-cordon-beige-01.jpg", "material": "Cordón y macramé"},
+    {
+        "code": "antia-crochet-algodon",
+        "name": "ANTÍA",
+        "price": 195000,
+        "tag": "Algodón",
+        "stock": "5 tonos disponibles",
+        "colors": ["Burdeos", "Negro", "Negro y gris", "Terracota y chocolate", "Vainilla"],
+        "desc": "Bolso tejido a mano en crochet con detalles únicos. Tú eliges los colores, Lúa lo teje para ti.",
+        "full_desc": ANTIA_FULL_DESC,
+        "image": "/images/products/antia/burdeos.jpg",
+        "gallery": ANTIA_GALLERY,
+        "material": "Algodón",
+    },
+    {
+        "code": "bolso-macarena-crochet-relieve",
+        "name": "Macarena",
+        "price": 185000,
+        "tag": "Asimétrico",
+        "stock": "3 tonos disponibles · Otros bajo pedido",
+        "colors": ["Negro", "Crema", "Verde salvia", "Otro tono bajo pedido"],
+        "desc": "Bolso Macarena de Lúa tejido a mano en crochet de relieve. Silueta redondeada, asa trenzada con argollas doradas y lazada frontal con terminales metálicos.",
+        "full_desc": MACARENA_FULL_DESC,
+        "image": "/images/products/macarena/negro.jpg",
+        "gallery": MACARENA_GALLERY,
+        "material": "Crochet de relieve",
+    },
     {"code": "bucket-selene-lurex-lavanda", "name": "Selene", "price": 225000, "tag": "Noche", "stock": "2 piezas en lote", "colors": ["Lavender", "Rose Gold", "Pearl"], "desc": "Bucket bag. Trapillo con lurex de alta reflexión. La luna en cada puntada.", "image": "/images/products/bucket-selene-lurex-lavanda-01.jpg", "material": "Trapillo con lurex"},
     {"code": "bandolera-cassia-cordon-beige", "name": "Cassia", "price": 195000, "tag": "Versátil", "stock": "Bajo pedido · 5 días", "colors": ["Sand", "Midnight", "Cognac"], "desc": "Bandolera. Cordón trenzado de alta densidad. Flecos frontales dinámicos.", "image": "/images/products/bandolera-cassia-cordon-beige-01.jpg", "material": "Cordón trenzado"},
     {"code": "bucket-gaia-trapillo-oliva", "name": "Gaia", "price": 210000, "tag": "Asimétrico", "stock": "2 piezas en lote", "colors": ["Olive", "Chocolate", "Noir"], "desc": "Bucket bag. Correa asimétrica: eslabones + banda ancha. Homenaje a la tierra.", "image": "/images/products/bucket-gaia-trapillo-oliva-01.jpg", "material": "Trapillo premium"},
-    {"code": "hobo-aurora-cintas-vino", "name": "Aurora", "price": 220000, "tag": "Autor", "stock": "1 pieza disponible", "colors": ["Burgundy", "Noir Pearl", "Cognac"], "desc": "Hobo bag. Cintas de trapillo premium. Flecos con perlas doradas.", "image": "/images/products/hobo-aurora-cintas-vino-01.jpg", "material": "Cintas de trapillo"},
     {"code": "hobo-terra-trapillo-camel", "name": "Terra", "price": 185000, "tag": "Natural", "stock": "Bajo pedido · 5 días", "colors": ["Camel", "Cream", "Sage"], "desc": "Hobo bag. Anillas metálicas doradas. Tierra colombiana en cada fibra.", "image": "/images/products/hobo-terra-trapillo-camel-01.jpg", "material": "Trapillo premium"},
     {"code": "medialuna-luna-trapillo-blanco", "name": "Luna", "price": 175000, "tag": "Atemporal", "stock": "3 piezas en lote", "colors": ["White", "Soft Black", "Nude"], "desc": "Media luna. Punto burbuja tridimensional. Medallón dorado como sello.", "image": "/images/products/medialuna-luna-trapillo-blanco-01.jpg", "material": "Trapillo premium"},
     {"code": "mini-flora-trapillo-degradado", "name": "Flora", "price": 170000, "tag": "Única", "stock": "1 pieza disponible", "colors": ["Sunset", "Forest", "Ocean"], "desc": "Mini tote. Degradado ombré: beige → dorado → marrón. Atardecer colombiano.", "image": "/images/products/mini-flora-trapillo-degradado-01.jpg", "material": "Trapillo degradado"},
@@ -133,6 +188,8 @@ PRODUCTS = [
 
 LEGACY_CODE_REDIRECTS = {
     "bucket-elara-trapillo-rosa": "antia-shine-trapillo-metalizado",
+    "hobo-aurora-cintas-vino": "antia-crochet-algodon",
+    "hobo-freya-cordon-beige": "bolso-macarena-crochet-relieve",
 }
 
 
@@ -373,14 +430,14 @@ async def serve_llms_txt():
         "# Lúa Design (Lúa Atelier) — Colección 2027",
         "",
         "> Atelier de bolsos de alta costura tejidos 100% a mano en Cali, Colombia. "
-        "Fundado por Martha García. Piezas artesanales en trapillo metalizado, trapillo premium, "
-        "cordón trenzado, cintas aterciopeladas, macramé y lurex.",
+        "Fundado por Martha García. Piezas artesanales en trapillo metalizado, algodón, "
+        "crochet de relieve, cordón trenzado, cintas aterciopeladas y lurex.",
         "",
         "## Información clave",
         f"- Sitio web: {SITE_URL}/",
         "- Ubicación: Cali, Valle del Cauca, Colombia (envíos gratis desde $350.000 COP a toda Colombia; envíos especiales a Estados Unidos y Panamá)",
         "- Fundadora: Martha García",
-        "- Rango de precios: $165.000 - $235.000 COP",
+        "- Rango de precios: $165.000 - $230.000 COP",
         "- Contacto / WhatsApp: +57 316 833 1986",
         "- Instagram: https://www.instagram.com/lua.design.col/",
         "- Correo: marthaisagq@gmail.com",
@@ -520,7 +577,6 @@ async def serve_product_page(product_code: str):
   button, select {{ font-family: inherit; cursor: pointer; }}
   a {{ text-decoration: none; color: inherit; }}
 
-  /* Navbar idéntico al de la home */
   .nav-glass {{
     position: sticky; top: 0; z-index: 50;
     background: rgba(255,255,255,0.94); backdrop-filter: blur(20px);
@@ -540,12 +596,11 @@ async def serve_product_page(product_code: str):
   .wrap {{ max-width: 1080px; margin: 2.5rem auto; padding: 0 1.5rem; display: grid; grid-template-columns: 1fr; gap: 2.5rem; }}
   @media (min-width: 860px) {{ .wrap {{ grid-template-columns: 1.05fr 0.95fr; align-items: start; }} }}
 
-  /* Carrusel dinámico sin flechas */
   .carousel-shell {{ position: relative; background: #FFFFFF; border: 1px solid #E8E5DF; border-radius: 2px; overflow: hidden; box-shadow: 0 20px 50px rgba(10,10,10,0.06); }}
   .slides-track {{ display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; }}
   .slides-track::-webkit-scrollbar {{ display: none; }}
-  .slide {{ flex: 0 0 100%; scroll-snap-align: start; position: relative; aspect-ratio: 1 / 1; cursor: zoom-in; }}
-  .slide img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+  .slide {{ flex: 0 0 100%; scroll-snap-align: start; position: relative; aspect-ratio: 1 / 1; cursor: zoom-in; background: #FAFAF7; display: flex; align-items: center; justify-content: center; }}
+  .slide img {{ width: 100%; height: 100%; object-fit: contain; padding: 0.5rem; display: block; }}
   .slide-badge {{ position: absolute; bottom: 0.9rem; left: 0.9rem; background: rgba(255,255,255,0.92); color: #0A0A0A; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.35rem 0.75rem; border: 1px solid #E8E5DF; }}
   .dots {{ display: flex; justify-content: center; gap: 0.5rem; padding: 0.9rem 1rem; background: #FFFFFF; border-top: 1px solid #F0EDE6; }}
   .dot {{ width: 8px; height: 8px; border-radius: 50%; border: none; background: #DCD7CE; transition: all 0.25s ease; }}
@@ -569,7 +624,6 @@ async def serve_product_page(product_code: str):
   .meta p {{ margin-bottom: 0.35rem; }}
   .meta strong {{ color: #0A0A0A; font-weight: 500; }}
 
-  /* CTA dorado con destello de izquierda a derecha */
   .cta-lua-shine {{
     display: inline-flex; align-items: center; justify-content: center; width: 100%;
     padding: 0.95rem 1.25rem; margin-top: 0.35rem; border-radius: 2px;
@@ -587,7 +641,6 @@ async def serve_product_page(product_code: str):
   }}
   .secondary {{ display: block; text-align: center; margin-top: 0.9rem; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: #555555; }}
 
-  /* Lightbox con descripción completa */
   .lb-modal {{ position: fixed; inset: 0; z-index: 200; background: rgba(10,10,10,0.92); display: none; align-items: center; justify-content: center; padding: 1.5rem; overflow-y: auto; }}
   .lb-modal.open {{ display: flex; }}
   .lb-card {{ background: #FFFFFF; max-width: 880px; width: 100%; display: grid; grid-template-columns: 1fr; overflow: hidden; border-radius: 2px; position: relative; }}
@@ -635,7 +688,7 @@ async def serve_product_page(product_code: str):
         <div id="carouselDots" class="dots" aria-label="Indicadores de color">
 {dots_html}
         </div>
-        <p class="zoom-hint">Desliza para ver los 6 tonos · Toca para ampliar y leer detalles</p>
+        <p class="zoom-hint">Desliza para ver los tonos · Toca para ampliar y leer detalles</p>
       </div>
     </div>
 

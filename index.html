@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lúa Design | Atelier de Bolsos Tejidos a Mano en Cali, Colombia</title>
 <meta name="description" content="Atelier Lúa. Bolsos de alta costura tejidos a mano en Cali, Colombia. Piezas únicas de lujo con identidad propia. Envíos gratis desde $350.000 COP.">
-<meta name="keywords" content="bolsos tejidos a mano, alta costura, Cali Colombia, Lúa Design, Antía Shine, trapillo metalizado, crochet, trapillo">
+<meta name="keywords" content="bolsos tejidos a mano, alta costura, Cali Colombia, Lúa Design, Antía Shine, Antía crochet algodón, Bolso Macarena, trapillo metalizado, crochet, trapillo">
 <meta name="author" content="Martha García - Lúa Design">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.luadesign.co/">
@@ -130,7 +130,7 @@
       "name": "¿De qué materiales están hechos los bolsos de Lúa Design?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cada bolso se teje 100% a mano en Cali, Colombia, utilizando trapillo metalizado, trapillo premium, cordón trenzado de alta densidad, cintas aterciopeladas, macramé y lurex de alta reflexión, según el diseño de cada referencia."
+        "text": "Cada bolso se teje 100% a mano en Cali, Colombia, utilizando trapillo metalizado, algodón crochet, crochet de relieve, cordón trenzado de alta densidad, cintas aterciopeladas y lurex de alta reflexión, según el diseño de cada referencia."
       }
     },
     {
@@ -154,7 +154,7 @@
       "name": "¿Los bolsos de Lúa Design tienen descuentos o rebajas?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nuestras piezas son ediciones artesanales hechas a mano con precios fijos entre $165.000 y $235.000 COP, reflejando las horas de trabajo manual y la calidad de los materiales."
+        "text": "Nuestras piezas son ediciones artesanales hechas a mano con precios fijos entre $165.000 y $230.000 COP, reflejando las horas de trabajo manual y la calidad de los materiales."
       }
     }
   ]
@@ -220,16 +220,16 @@ input { font-family: inherit; }
 #lightbox { position: fixed; inset: 0; z-index: 320; background: rgba(255,255,255,0.97); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; pointer-events: none; transition: all 0.4s ease; padding: 1.5rem; }
 #lightbox.open { opacity: 1; visibility: visible; pointer-events: auto; }
 .lightbox-box { max-width: 820px; width: 100%; background: #FFFFFF; border: 1px solid #E8E5DF; padding: 1.5rem; text-align: center; box-shadow: 0 30px 70px rgba(10,10,10,0.14); }
-.lightbox-box img { max-width: 100%; max-height: 62vh; margin: 0 auto 1rem auto; object-fit: contain; }
+.lightbox-box img { max-width: 100%; max-height: 62vh; margin: 0 auto 1rem auto; object-fit: contain; background: #FAFAF7; }
 .lightbox-caption { font-size: 0.88rem; color: #444444; white-space: pre-line; text-align: left; max-width: 44rem; margin: 0 auto; }
 .lightbox-close { position: fixed; top: 1.25rem; right: 1.5rem; font-size: 2.25rem; color: #0A0A0A; }
 .lightbox-close:hover { color: #B8935A; }
 
 /* Carrusel de tarjeta (sin flechas) */
-.card-carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; height: 380px; }
+.card-carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; height: 380px; background: #FAFAF7; }
 .card-carousel::-webkit-scrollbar { display: none; }
-.card-slide { flex: 0 0 100%; scroll-snap-align: start; height: 380px; position: relative; }
-.card-slide img { width: 100%; height: 380px; object-fit: cover; }
+.card-slide { flex: 0 0 100%; scroll-snap-align: start; height: 380px; position: relative; display: flex; align-items: center; justify-content: center; background: #FAFAF7; }
+.card-slide img { width: 100%; height: 380px; object-fit: contain; padding: 0.45rem; }
 .card-dots { position: absolute; bottom: 0.75rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.35rem; z-index: 6; background: rgba(255,255,255,0.88); padding: 0.3rem 0.65rem; border-radius: 999px; }
 .card-dot { width: 6px; height: 6px; border-radius: 50%; background: #BDB6AA; }
 .card-dot.active { width: 16px; border-radius: 999px; background: #B8935A; }
@@ -266,7 +266,7 @@ input { font-family: inherit; }
 .cart-total-value { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #0A0A0A; }
 .cart-shipping { font-size: 10px; color: #555555; text-align: center; margin-top: 0.75rem; }
 .cart-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #E8E5DF; }
-.cart-item-img { width: 5rem; height: 6rem; object-fit: cover; }
+.cart-item-img { width: 5rem; height: 6rem; object-fit: contain; background: #FAFAF7; }
 .cart-item-info { flex: 1; }
 .cart-item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: #0A0A0A; }
 .cart-item-color { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: #B8935A; margin-bottom: 0.2rem; }
@@ -520,9 +520,9 @@ input { font-family: inherit; }
 
       <article style="background:#FAFAF7;padding:2rem;border:1px solid #E8E5DF;">
         <p style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#B8935A;margin-bottom:0.5rem;">Textura</p>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;margin-bottom:0.75rem;">Cordón y macramé</h3>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;margin-bottom:0.75rem;">Algodón y crochet de relieve</h3>
         <p style="font-size:0.875rem;color:#555555;font-weight:300;">
-          Ideales para uso diario y movimiento con flecos (Cassia, Vega, Freya), con alta resistencia al roce y nudos artesanales.
+          Ideales para uso diario y detalles escultóricos como ANTÍA, Macarena, Cassia y Vega, tejidos puntada a puntada en Cali.
         </p>
       </article>
 
@@ -691,7 +691,7 @@ input { font-family: inherit; }
 
 <div class="whatsapp-float" role="complementary" aria-label="Contacto por WhatsApp">
   <div class="whatsapp-tooltip"><span class="lua-gold-shine" style="font-size:0.95rem;padding:0.15rem 0.55rem;">Consultar dudas directo con LÚA</span></div>
-  <a href="https://wa.me/573168331986?text=Hola%20L%C3%9AA%2C%20vi%20la%20colecci%C3%B3n%202027%20y%20quiero%20consultar%20sobre%20ANT%C3%8DA%20SHINE." target="_blank" rel="noopener noreferrer" class="whatsapp-btn" aria-label="Consultar dudas directo con LÚA por WhatsApp">
+  <a href="https://wa.me/573168331986?text=Hola%20L%C3%9AA%2C%20vi%20la%20colecci%C3%B3n%202027%20y%20quiero%20consultar%20sobre%20sus%20bolsos." target="_blank" rel="noopener noreferrer" class="whatsapp-btn" aria-label="Consultar dudas directo con LÚA por WhatsApp">
     <span class="whatsapp-badge" aria-hidden="true"></span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
@@ -810,7 +810,11 @@ function buildCarousel(containerId, items, opts) {
   })();
 }
 
-const ANTIA_DESC = `✨ ANTÍA SHINE by Lúa ✨\nUn diseño que ilumina cualquier look. Bolso tejido a mano, diseño artesanal, brillo y elegancia en una sola pieza.\nDisponible en 6 tonos, que puedes combinar para crear una versión única a tu estilo.\nMaterial: trapillo metalizado.\nElaboración: 100% hecho a mano en Cali, Colombia.\nEnvíos gratis desde $350.000 a toda Colombia y envíos especiales a Estados Unidos y Panamá.`;
+const ANTIA_SHINE_DESC = `✨ ANTÍA SHINE by Lúa ✨\nUn diseño que ilumina cualquier look. Bolso tejido a mano, diseño artesanal, brillo y elegancia en una sola pieza.\nDisponible en 6 tonos, que puedes combinar para crear una versión única a tu estilo.\nMaterial: trapillo metalizado.\nElaboración: 100% hecho a mano en Cali, Colombia.\nEnvíos gratis desde $350.000 a toda Colombia y envíos especiales a Estados Unidos y Panamá.`;
+
+const ANTIA_DESC = `ANTÍA | Lúa\nUn diseño que combina creatividad, textura y elegancia. ✨\nANTÍA es un bolso tejido a mano en crochet, con detalles que lo hacen único y una personalidad que no pasa desapercibida.\nSu diseño permite jugar con los colores: puedes elegirlo en un solo tono o combinar diferentes tonalidades para crear una pieza que refleje tu estilo.\nCada ANTÍA es una creación artesanal, tejida con dedicación y el sello único de Lúa. 🤍\nTú eliges los colores, Lúa lo teje para ti.`;
+
+const MACARENA_DESC = `Bolso Macarena de Lúa tejido a mano en crochet de relieve. Silueta redondeada, asa trenzada con argollas doradas y lazada frontal con terminales metálicos.\nDisponible en Negro, Crema y Verde salvia (y otros tonos bajo pedido).\nElaboración: 100% hecho a mano en Cali, Colombia.\nEnvíos gratis desde $350.000 a toda Colombia y envíos especiales a Estados Unidos y Panamá.`;
 
 const PRODUCTS = [
   {
@@ -821,7 +825,7 @@ const PRODUCTS = [
     group:'bestseller',
     stock:'6 piezas disponibles',
     desc:'Bolso tejido a mano en trapillo metalizado. Brillo y elegancia en 6 tonos.',
-    fullDesc: ANTIA_DESC,
+    fullDesc: ANTIA_SHINE_DESC,
     colors:['Plomo','Plata','Bronce','Dorado','Negro','Palo de rosa'],
     gallery:[
       { color:'Plomo', src:'/images/products/antia_shine/antiaplomo.jpg' },
@@ -832,11 +836,43 @@ const PRODUCTS = [
       { color:'Palo de rosa', src:'/images/products/antia_shine/antiapaloderosa.jpg' }
     ]
   },
-  { code:'hobo-freya-cordon-beige', name:'Freya', price:235000, tag:'Statement', group:'natural', stock:'1 pieza disponible', desc:'Hobo bag. Macramé ancestral + crochet contemporáneo. +12 horas de trabajo.', colors:['Natural Sand','Terracotta','Olive'] },
+  {
+    code:'antia-crochet-algodon',
+    name:'ANTÍA',
+    price:195000,
+    tag:'Algodón',
+    group:'bestseller',
+    stock:'5 tonos disponibles',
+    desc:'Bolso tejido a mano en crochet con detalles únicos. Tú eliges los colores, Lúa lo teje para ti.',
+    fullDesc: ANTIA_DESC,
+    colors:['Burdeos','Negro','Negro y gris','Terracota y chocolate','Vainilla'],
+    gallery:[
+      { color:'Burdeos', src:'/images/products/antia/burdeos.jpg' },
+      { color:'Negro', src:'/images/products/antia/negro.jpg' },
+      { color:'Negro y gris', src:'/images/products/antia/negroygris.jpg' },
+      { color:'Terracota y chocolate', src:'/images/products/antia/terracotaychocolate.jpg' },
+      { color:'Vainilla', src:'/images/products/antia/vainilla.jpg' }
+    ]
+  },
+  {
+    code:'bolso-macarena-crochet-relieve',
+    name:'Macarena',
+    price:185000,
+    tag:'Asimétrico',
+    group:'bestseller',
+    stock:'3 tonos disponibles · Otros bajo pedido',
+    desc:'Bolso Macarena de Lúa tejido a mano en crochet de relieve. Silueta redondeada, asa trenzada con argollas doradas y lazada frontal con terminales metálicos.',
+    fullDesc: MACARENA_DESC,
+    colors:['Negro','Crema','Verde salvia','Otro tono bajo pedido'],
+    gallery:[
+      { color:'Negro', src:'/images/products/macarena/negro.jpg' },
+      { color:'Crema', src:'/images/products/macarena/marfil.jpg' },
+      { color:'Verde salvia', src:'/images/products/macarena/verdesalvia.jpg' }
+    ]
+  },
   { code:'bucket-selene-lurex-lavanda', name:'Selene', price:225000, tag:'Noche', group:'noche', stock:'2 piezas en lote', desc:'Bucket bag. Trapillo con lurex de alta reflexión. La luna en cada puntada.', colors:['Lavender','Rose Gold','Pearl'] },
   { code:'bandolera-cassia-cordon-beige', name:'Cassia', price:195000, tag:'Versátil', group:'natural', stock:'Bajo pedido · 5 días', desc:'Bandolera. Cordón trenzado de alta densidad. Flecos frontales dinámicos.', colors:['Sand','Midnight','Cognac'] },
   { code:'bucket-gaia-trapillo-oliva', name:'Gaia', price:210000, tag:'Asimétrico', group:'bestseller', stock:'2 piezas en lote', desc:'Bucket bag. Correa asimétrica: eslabones + banda ancha. Homenaje a la tierra.', colors:['Olive','Chocolate','Noir'] },
-  { code:'hobo-aurora-cintas-vino', name:'Aurora', price:220000, tag:'Autor', group:'noche', stock:'1 pieza disponible', desc:'Hobo bag. Cintas de trapillo premium. Flecos con perlas doradas.', colors:['Burgundy','Noir Pearl','Cognac'] },
   { code:'hobo-terra-trapillo-camel', name:'Terra', price:185000, tag:'Natural', group:'natural', stock:'Bajo pedido · 5 días', desc:'Hobo bag. Anillas metálicas doradas. Tierra colombiana en cada fibra.', colors:['Camel','Cream','Sage'] },
   { code:'medialuna-luna-trapillo-blanco', name:'Luna', price:175000, tag:'Atemporal', group:'bestseller', stock:'3 piezas en lote', desc:'Media luna. Punto burbuja tridimensional. Medallón dorado como sello.', colors:['White','Soft Black','Nude'] },
   { code:'mini-flora-trapillo-degradado', name:'Flora', price:170000, tag:'Única', group:'natural', stock:'1 pieza disponible', desc:'Mini tote. Degradado ombré: beige → dorado → marrón. Atardecer colombiano.', colors:['Sunset','Forest','Ocean'] },
@@ -866,8 +902,8 @@ function renderCatalog() {
     const hasGallery = Array.isArray(p.gallery) && p.gallery.length > 0;
     const mediaHtml = hasGallery
       ? `
-        <div id="carousel-${p.code}" class="card-carousel" onclick="openAntiaLightbox()">
-          ${p.gallery.map(g => `<div class="card-slide"><img src="${g.src}" alt="${p.name} en tono ${g.color} tejido a mano en Cali" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async"></div>`).join('')}
+        <div id="carousel-${p.code}" class="card-carousel" onclick="openGalleryLightbox('${p.code}')">
+          ${p.gallery.map(g => `<div class="card-slide"><img src="${g.src}" alt="Bolso ${p.name} en tono ${g.color} tejido a mano en Cali" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async"></div>`).join('')}
         </div>
         <div id="dots-${p.code}" class="card-dots">
           ${p.gallery.map((_, idx) => `<span class="card-dot ${idx === 0 ? 'active' : ''}"></span>`).join('')}
@@ -903,17 +939,17 @@ function renderCatalog() {
       </div>`;
   }).join('');
 
-  const antia = PRODUCTS.find(x => x.code === 'antia-shine-trapillo-metalizado');
-  const track = document.getElementById('carousel-antia-shine-trapillo-metalizado');
-  if (antia && track) {
-    const dots = [...document.querySelectorAll('#dots-antia-shine-trapillo-metalizado .card-dot')];
+  PRODUCTS.filter(p => Array.isArray(p.gallery) && p.gallery.length > 0).forEach(prod => {
+    const track = document.getElementById('carousel-' + prod.code);
+    if (!track) return;
+    const dots = [...document.querySelectorAll(`#dots-${prod.code} .card-dot`)];
     track.addEventListener('scroll', () => {
       const idx = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
       dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-      const sel = document.getElementById('color-antia-shine-trapillo-metalizado');
-      if (sel && antia.gallery[idx]) sel.value = antia.gallery[idx].color;
+      const sel = document.getElementById('color-' + prod.code);
+      if (sel && prod.gallery[idx]) sel.value = prod.gallery[idx].color;
     }, { passive: true });
-  }
+  });
   document.querySelectorAll('#catalogGrid .reveal').forEach(el => io.observe(el));
 }
 
@@ -925,11 +961,12 @@ function onProductColorChange(code, color) {
   if (track && idx >= 0) track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
 }
 
-function openAntiaLightbox() {
-  const p = PRODUCTS.find(x => x.code === 'antia-shine-trapillo-metalizado');
-  const sel = document.getElementById('color-antia-shine-trapillo-metalizado');
+function openGalleryLightbox(code) {
+  const p = PRODUCTS.find(x => x.code === code);
+  if (!p) return;
+  const sel = document.getElementById('color-' + code);
   const src = getProductImage(p, sel ? sel.value : '');
-  openLightbox(src, p.fullDesc);
+  openLightbox(src, p.fullDesc || p.desc);
 }
 
 document.querySelectorAll('#filterBar .filter-btn').forEach(btn => {
