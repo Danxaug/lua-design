@@ -70,7 +70,7 @@ def verify_api_key(request: Request):
 
 app = FastAPI(
     title="Lúa Design API",
-    version="2.5.0",
+    version="2.7.0",
     docs_url=None,
     redoc_url=None,
     openapi_url=None,
@@ -127,10 +127,21 @@ MACARENA_GALLERY = [
 ]
 
 MACARENA_FULL_DESC = (
-    "Bolso Macarena de Lúa tejido a mano en crochet de relieve. Silueta redondeada, "
+    "Bolso MACARENA de Lúa tejido a mano en crochet de relieve. Silueta redondeada, "
     "asa trenzada con argollas doradas y lazada frontal con terminales metálicos.\n"
     "Disponible en Negro, Crema y Verde salvia (y otros tonos bajo pedido).\n"
     "Elaboración: 100% hecho a mano en Cali, Colombia.\n"
+    "Envíos gratis desde $350.000 a toda Colombia y envíos especiales a Estados Unidos y Panamá."
+)
+
+MILA_GALLERY = [
+    {"color": "Mocca", "image": "/images/products/mila/mocca.jpg"},
+    {"color": "Plata", "image": "/images/products/mila/plata.jpg"},
+]
+
+MILA_FULL_DESC = (
+    "MILÁ by Lúa — Suit\n"
+    "Bolso tejido a mano en Cali, Colombia. Disponible en Mocca y Plata.\n"
     "Envíos gratis desde $350.000 a toda Colombia y envíos especiales a Estados Unidos y Panamá."
 )
 
@@ -163,27 +174,40 @@ PRODUCTS = [
     },
     {
         "code": "bolso-macarena-crochet-relieve",
-        "name": "Macarena",
+        "name": "MACARENA",
         "price": 185000,
         "tag": "Asimétrico",
         "stock": "3 tonos disponibles · Otros bajo pedido",
         "colors": ["Negro", "Crema", "Verde salvia", "Otro tono bajo pedido"],
-        "desc": "Bolso Macarena de Lúa tejido a mano en crochet de relieve. Silueta redondeada, asa trenzada con argollas doradas y lazada frontal con terminales metálicos.",
+        "desc": "Bolso MACARENA de Lúa tejido a mano en crochet de relieve. Silueta redondeada, asa trenzada con argollas doradas y lazada frontal con terminales metálicos.",
         "full_desc": MACARENA_FULL_DESC,
         "image": "/images/products/macarena/negro.jpg",
         "gallery": MACARENA_GALLERY,
         "material": "Crochet de relieve",
     },
-    {"code": "bucket-selene-lurex-lavanda", "name": "Selene", "price": 225000, "tag": "Noche", "stock": "2 piezas en lote", "colors": ["Lavender", "Rose Gold", "Pearl"], "desc": "Bucket bag. Trapillo con lurex de alta reflexión. La luna en cada puntada.", "image": "/images/products/bucket-selene-lurex-lavanda-01.jpg", "material": "Trapillo con lurex"},
-    {"code": "bandolera-cassia-cordon-beige", "name": "Cassia", "price": 195000, "tag": "Versátil", "stock": "Bajo pedido · 5 días", "colors": ["Sand", "Midnight", "Cognac"], "desc": "Bandolera. Cordón trenzado de alta densidad. Flecos frontales dinámicos.", "image": "/images/products/bandolera-cassia-cordon-beige-01.jpg", "material": "Cordón trenzado"},
-    {"code": "bucket-gaia-trapillo-oliva", "name": "Gaia", "price": 210000, "tag": "Asimétrico", "stock": "2 piezas en lote", "colors": ["Olive", "Chocolate", "Noir"], "desc": "Bucket bag. Correa asimétrica: eslabones + banda ancha. Homenaje a la tierra.", "image": "/images/products/bucket-gaia-trapillo-oliva-01.jpg", "material": "Trapillo premium"},
-    {"code": "hobo-terra-trapillo-camel", "name": "Terra", "price": 185000, "tag": "Natural", "stock": "Bajo pedido · 5 días", "colors": ["Camel", "Cream", "Sage"], "desc": "Hobo bag. Anillas metálicas doradas. Tierra colombiana en cada fibra.", "image": "/images/products/hobo-terra-trapillo-camel-01.jpg", "material": "Trapillo premium"},
-    {"code": "medialuna-luna-trapillo-blanco", "name": "Luna", "price": 175000, "tag": "Atemporal", "stock": "3 piezas en lote", "colors": ["White", "Soft Black", "Nude"], "desc": "Media luna. Punto burbuja tridimensional. Medallón dorado como sello.", "image": "/images/products/medialuna-luna-trapillo-blanco-01.jpg", "material": "Trapillo premium"},
-    {"code": "mini-flora-trapillo-degradado", "name": "Flora", "price": 170000, "tag": "Única", "stock": "1 pieza disponible", "colors": ["Sunset", "Forest", "Ocean"], "desc": "Mini tote. Degradado ombré: beige → dorado → marrón. Atardecer colombiano.", "image": "/images/products/mini-flora-trapillo-degradado-01.jpg", "material": "Trapillo degradado"},
-    {"code": "bucket-vega-cordon-negro", "name": "Vega", "price": 180000, "tag": "Urbano", "stock": "Bajo pedido · 5 días", "colors": ["Midnight", "Coffee", "Navy"], "desc": "Bucket bag. Cordón trenzado. Terminaciones metálicas cuadradas.", "image": "/images/products/bucket-vega-cordon-negro-01.jpg", "material": "Cordón trenzado"},
-    {"code": "hobo-nova-cintas-crema", "name": "Nova", "price": 190000, "tag": "Aterciopelado", "stock": "2 piezas en lote", "colors": ["Cloud", "Matcha", "Onyx"], "desc": "Hobo bag. Textura acolchada. Cierre drawstring con cuentas doradas.", "image": "/images/products/hobo-nova-cintas-crema-01.jpg", "material": "Cintas aterciopeladas"},
-    {"code": "mini-bucket-sol-lurex-dorado", "name": "Sol", "price": 165000, "tag": "Brillo", "stock": "2 piezas en lote", "colors": ["Golden", "Silver", "Bronze"], "desc": "Mini bucket. Lurex de alta reflexión. La hora dorada en miniatura.", "image": "/images/products/mini-bucket-sol-lurex-dorado-01.jpg", "material": "Lurex"},
-    {"code": "mini-nyx-lurex-bronce", "name": "Nyx", "price": 175000, "tag": "Nocturna", "stock": "1 pieza disponible", "colors": ["Bronze/Silver", "Gold/Black"], "desc": "Mini bolso. Punto puff bicolor. Gran borla dorada. Alta costura.", "image": "/images/products/mini-nyx-lurex-bronce-01.jpg", "material": "Lurex"},
+    {
+        "code": "mila-suit-tejido-artesanal",
+        "name": "MILÁ",
+        "price": 185000,
+        "tag": "Suit",
+        "stock": "2 tonos disponibles",
+        "colors": ["Mocca", "Plata"],
+        "desc": "Suit. Bolso MILÁ de Lúa tejido a mano en Cali con textura artesanal.",
+        "full_desc": MILA_FULL_DESC,
+        "image": "/images/products/mila/mocca.jpg",
+        "gallery": MILA_GALLERY,
+        "material": "Tejido artesanal",
+    },
+    {"code": "bucket-selene-lurex-lavanda", "name": "SELENE", "price": 225000, "tag": "Noche", "stock": "2 piezas en lote", "colors": ["Lavender", "Rose Gold", "Pearl"], "desc": "Bucket bag. Trapillo con lurex de alta reflexión. La luna en cada puntada.", "image": "/images/products/bucket-selene-lurex-lavanda-01.jpg", "material": "Trapillo con lurex"},
+    {"code": "bandolera-cassia-cordon-beige", "name": "CASSIA", "price": 195000, "tag": "Versátil", "stock": "Bajo pedido · 5 días", "colors": ["Sand", "Midnight", "Cognac"], "desc": "Bandolera. Cordón trenzado de alta densidad. Flecos frontales dinámicos.", "image": "/images/products/bandolera-cassia-cordon-beige-01.jpg", "material": "Cordón trenzado"},
+    {"code": "bucket-gaia-trapillo-oliva", "name": "GAIA", "price": 210000, "tag": "Asimétrico", "stock": "2 piezas en lote", "colors": ["Olive", "Chocolate", "Noir"], "desc": "Bucket bag. Correa asimétrica: eslabones + banda ancha. Homenaje a la tierra.", "image": "/images/products/bucket-gaia-trapillo-oliva-01.jpg", "material": "Trapillo premium"},
+    {"code": "hobo-terra-trapillo-camel", "name": "TERRA", "price": 185000, "tag": "Natural", "stock": "Bajo pedido · 5 días", "colors": ["Camel", "Cream", "Sage"], "desc": "Hobo bag. Anillas metálicas doradas. Tierra colombiana en cada fibra.", "image": "/images/products/hobo-terra-trapillo-camel-01.jpg", "material": "Trapillo premium"},
+    {"code": "medialuna-luna-trapillo-blanco", "name": "LUNA", "price": 175000, "tag": "Atemporal", "stock": "3 piezas en lote", "colors": ["White", "Soft Black", "Nude"], "desc": "Media luna. Punto burbuja tridimensional. Medallón dorado como sello.", "image": "/images/products/medialuna-luna-trapillo-blanco-01.jpg", "material": "Trapillo premium"},
+    {"code": "mini-flora-trapillo-degradado", "name": "FLORA", "price": 170000, "tag": "Única", "stock": "1 pieza disponible", "colors": ["Sunset", "Forest", "Ocean"], "desc": "Mini tote. Degradado ombré: beige → dorado → marrón. Atardecer colombiano.", "image": "/images/products/mini-flora-trapillo-degradado-01.jpg", "material": "Trapillo degradado"},
+    {"code": "bucket-vega-cordon-negro", "name": "VEGA", "price": 180000, "tag": "Urbano", "stock": "Bajo pedido · 5 días", "colors": ["Midnight", "Coffee", "Navy"], "desc": "Bucket bag. Cordón trenzado. Terminaciones metálicas cuadradas.", "image": "/images/products/bucket-vega-cordon-negro-01.jpg", "material": "Cordón trenzado"},
+    {"code": "hobo-nova-cintas-crema", "name": "NOVA", "price": 190000, "tag": "Aterciopelado", "stock": "2 piezas en lote", "colors": ["Cloud", "Matcha", "Onyx"], "desc": "Hobo bag. Textura acolchada. Cierre drawstring con cuentas doradas.", "image": "/images/products/hobo-nova-cintas-crema-01.jpg", "material": "Cintas aterciopeladas"},
+    {"code": "mini-bucket-sol-lurex-dorado", "name": "SOL", "price": 165000, "tag": "Brillo", "stock": "2 piezas en lote", "colors": ["Golden", "Silver", "Bronze"], "desc": "Mini bucket. Lurex de alta reflexión. La hora dorada en miniatura.", "image": "/images/products/mini-bucket-sol-lurex-dorado-01.jpg", "material": "Lurex"},
+    {"code": "mini-nyx-lurex-bronce", "name": "NYX", "price": 175000, "tag": "Nocturna", "stock": "1 pieza disponible", "colors": ["Bronze/Silver", "Gold/Black"], "desc": "Mini bolso. Punto puff bicolor. Gran borla dorada. Alta costura.", "image": "/images/products/mini-nyx-lurex-bronce-01.jpg", "material": "Lurex"},
 ]
 
 LEGACY_CODE_REDIRECTS = {
@@ -723,7 +747,7 @@ async def serve_product_page(product_code: str):
       <a href="{consult_wa_url}" target="_blank" rel="noopener noreferrer" class="cta-lua-shine">
         Consultar dudas directo con LÚA
       </a>
-      <a href="/#coleccion" class="secondary">Explorar las 13 piezas de la colección</a>
+      <a href="/#coleccion" class="secondary">Explorar las 14 piezas de la colección</a>
     </div>
   </main>
 
